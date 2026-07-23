@@ -1,0 +1,53 @@
+You've built every piece of the mental model. Now let's watch them work together as one system, by following a single real action through the whole stack: **a new user signs up and books a coaching call.**
+
+Every layer you've learned plays its part. Press play and watch the hand-off:
+
+<RequestLifecycle
+  title="Sign up and book a coaching call"
+  stages={[
+    { label: "Frontend", detail: "The user fills in the sign-up form and picks a slot. The browser packages it up and sends it off." },
+    { label: "HTTPS request", detail: "The data travels in a sealed, encrypted envelope (HTTPS) to the server — an API request with a method, path, and body." },
+    { label: "Authentication", detail: "The server creates the account: it hashes the password (never storing it plainly) and issues a session or token so the user stays logged in." },
+    { label: "Business logic + validation", detail: "The server checks the request: is the slot still free? Is the time valid? Only if the rules pass does it continue." },
+    { label: "Database", detail: "It saves the new user and the booking, linking the booking to the coach with a foreign key — persisted for good." },
+    { label: "Third-party service", detail: "It calls a payment API to take the fee and a messaging API to text a confirmation — hiring specialists for each job." },
+    { label: "Response", detail: "A tidy JSON response with a 201 Created status travels back, and the frontend shows 'You're booked!'" }
+  ]}
+/>
+
+## Every word here is one you now own
+
+Read that flow again and notice: **frontend, HTTPS, API request, method, authentication, hashing, token, business logic, validation, database, foreign key, third-party API, JSON, status code.** Six levels ago those were intimidating buzzwords. Now they're just the named steps of a story you can follow start to finish.
+
+<Callout variant="success" title="This is what literacy looks like">
+  You didn't write a line of production code — and yet you can now trace a real feature through authentication, logic, storage, and external services, and say roughly what happens at each step. That's exactly the fluency this course set out to give you.
+</Callout>
+
+<Quiz
+  id="blueprint/anatomy-of-a-request#q1"
+  question="In the flow above, where is it decided whether the chosen slot is still available?"
+  options={[
+    { text: "In the server's business logic / validation, before the booking is saved", correct: true },
+    { text: "In the frontend, which is the final authority" },
+    { text: "In the payment API" },
+  ]}
+  explanation="The 'is this slot free?' rule is business logic, enforced on the server before writing to the database — never left to the frontend."
+/>
+
+<Quiz
+  id="blueprint/anatomy-of-a-request#q2"
+  question="Why does the server call separate third-party services for payment and messaging?"
+  options={[
+    { text: "To reuse specialised services instead of building payments and texting from scratch", correct: true },
+    { text: "Because a server can only do one thing total" },
+    { text: "To make the request slower on purpose" },
+  ]}
+  explanation="Payments and messaging are hard, solved problems. The backend calls specialists' APIs and focuses on the app's own job — standing on other services' shoulders."
+/>
+
+## Recap
+
+- A single real feature threads through **every** layer: frontend → HTTPS → auth → logic → database → third-party services → response.
+- The vocabulary that once looked like a wall of jargon is now a sequence you can narrate.
+
+Next, let's zoom out from one request to the shape of the whole system: reading an **architecture diagram**.

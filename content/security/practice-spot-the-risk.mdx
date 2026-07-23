@@ -1,0 +1,46 @@
+You've now got a security checklist in your head. Let's use it. Play the reviewer: sort each practice into **Safe** or **Risky**, then diagnose a scenario.
+
+<CategorizeChallenge
+  id="security/practice-spot-the-risk#sort"
+  prompt="Sort each practice into Safe or Risky."
+  buckets={["Safe", "Risky"]}
+  items={[
+    { text: "Storing passwords as one-way hashes", bucket: "Safe" },
+    { text: "Putting a secret API key in frontend JavaScript", bucket: "Risky" },
+    { text: "Serving the login page over HTTPS", bucket: "Safe" },
+    { text: "Trusting the frontend alone to decide who's an admin", bucket: "Risky" },
+    { text: "Validating and sanitising every incoming form field", bucket: "Safe" },
+    { text: "Storing passwords in plain text", bucket: "Risky" }
+  ]}
+/>
+
+## Diagnose the scenario
+
+<Quiz
+  id="security/practice-spot-the-risk#q1"
+  question="A developer says: 'The admin-only delete button is hidden unless you're an admin, so we don't check permissions on the server.' What's the risk?"
+  options={[
+    { text: "A user could send the delete request directly, bypassing the hidden button — the server must check authorization", correct: true },
+    { text: "There's no risk; hiding the button is enough" },
+    { text: "The button might be the wrong color" },
+  ]}
+  explanation="Hiding UI is not security. Requests can be sent without the frontend, so the authorization check must live on the server. Never trust the frontend to enforce rules."
+/>
+
+<Quiz
+  id="security/practice-spot-the-risk#q2"
+  question="Which single change would most improve a login form that currently posts over plain HTTP and stores passwords in plain text?"
+  multiple
+  options={[
+    { text: "Switch the site to HTTPS so credentials are encrypted in transit", correct: true },
+    { text: "Hash passwords instead of storing them in plain text", correct: true },
+    { text: "Make the submit button bigger" }
+  ]}
+  explanation="Both real fixes matter: HTTPS protects the password on the way to the server, and hashing protects it at rest. The button size is irrelevant to security."
+/>
+
+<Callout variant="success" title="Level 5 complete">
+  You can now ask the questions that catch most security problems: Is it authenticated *and* authorized? HTTPS? Passwords hashed? Input never trusted? Secrets server-side? Rate limits in place? That's real, practical security literacy.
+</Callout>
+
+Last stretch before the summit. In **Level 6**, we follow the code out into the world: where it runs, how it ships, and how it survives real traffic.

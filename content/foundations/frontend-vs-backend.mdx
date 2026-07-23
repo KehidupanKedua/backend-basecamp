@@ -1,0 +1,80 @@
+Every website or app you have ever used has two halves. One half you can see, click, and scroll. The other half you never see at all — and yet nothing would work without it.
+
+You already know the visible half intimately. HTML, CSS, and the things you build in Webflow all live there. This whole course is about the *other* half: the backend. So let's start by drawing a clean line between the two.
+
+<Analogy
+  real="A restaurant has a dining room where guests sit, and a kitchen behind a door where the cooking happens."
+  tech="An app has a frontend the user sees in their browser, and a backend running on a computer somewhere else."
+>
+  You judge a restaurant by the dining room, but the food is made in a kitchen you never walk into. Apps work the same way.
+</Analogy>
+
+## The frontend: everything you can see
+
+The <KeyTerm def="The part of an app that runs in the user's browser — the HTML, CSS, and JavaScript that draw what you see and respond to clicks.">frontend</KeyTerm> is the dining room. It's the buttons, text, images, layouts, and animations — everything delivered to the browser and rendered on screen. When you style a button in Webflow or write a media query in CSS, you are working on the frontend.
+
+The frontend's job is to **present** information and **collect** input. It shows you a menu and lets you place an order. But it doesn't actually *cook* anything.
+
+## The backend: everything that happens out of sight
+
+The <KeyTerm def="The part of an app that runs on a server, out of the user's sight — it stores data, enforces rules, and does the heavy work the frontend can't.">backend</KeyTerm> is the kitchen. It runs on a computer you'll never see, called a <KeyTerm def="A computer, always on and connected to the internet, that waits for requests and sends back responses.">server</KeyTerm>. It's where the real work happens:
+
+- **Storing data** that has to outlive the moment — user accounts, orders, messages, bookings.
+- **Enforcing rules** — checking a password, making sure you can't book a slot that's already taken.
+- **Doing work the browser can't or shouldn't** — charging a credit card, sending an email, talking to other services.
+
+<Callout variant="success" title="The one-line definition">
+  The **frontend** is what runs in the user's browser. The **backend** is what runs on a server they never see. The frontend asks; the backend answers.
+</Callout>
+
+## "But where does the data actually live?"
+
+This is the question that unlocks everything. When you sign up for a site and come back a week later, your account is still there. Where was it kept?
+
+Not in the frontend. The frontend is rebuilt fresh every time the page loads — like a dining room reset between guests. Anything that needs to be *remembered* lives in the backend, in a database. We'll spend a whole level on databases later; for now, just hold onto the idea that **the backend is where an app's memory lives.**
+
+<Quiz
+  id="foundations/frontend-vs-backend#q1"
+  question="You change a button's color and corner radius in Webflow. Which side of the app did you just touch?"
+  options={[
+    { text: "The frontend — it's about what the user sees", correct: true },
+    { text: "The backend — styles are stored in a database" },
+    { text: "Both, equally" },
+  ]}
+  explanation="Styling lives entirely in the frontend: the HTML and CSS the browser renders. The backend has no idea a button turned blue — and doesn't need to."
+/>
+
+## A quick tour of who does what
+
+Here's the same action seen from both sides. Imagine tapping **"Log in"**:
+
+1. **Frontend** shows the form, collects your email and password, and sends them off.
+2. **Backend** receives them, checks them against stored accounts, and decides: yes or no.
+3. **Frontend** gets the answer back and either shows your dashboard or an error.
+
+Notice the frontend never *knows* your real password or *sees* the list of accounts. It just asks the question and displays the answer. That separation is the heart of how apps are built — and it's exactly why the backend can stay hidden.
+
+<Callout variant="tip" title="Why split them at all?">
+  Keeping the logic and data on the server means users can't tamper with the rules, the same backend can serve a website *and* a mobile app, and secrets (like the key that charges cards) never travel to the browser.
+</Callout>
+
+<Quiz
+  id="foundations/frontend-vs-backend#q2"
+  question="Which of these jobs belongs to the backend?"
+  multiple
+  options={[
+    { text: "Storing the list of registered users", correct: true },
+    { text: "Fading in a hero image on scroll" },
+    { text: "Charging a customer's credit card", correct: true },
+    { text: "Centering a div" },
+  ]}
+  explanation="Storing users and charging cards need data and secrets that must stay on the server. Animations and layout are pure frontend."
+/>
+
+## Recap
+
+- Every app has a **frontend** (what the user sees, in the browser) and a **backend** (hidden, on a server).
+- The frontend **presents and collects**; the backend **stores, decides, and does the heavy work**.
+- An app's **memory** — anything remembered between visits — lives in the backend.
+
+Next up, we'll zoom into the conversation between these two halves: the **client–server model**, and what it really means to "ask a server for something."

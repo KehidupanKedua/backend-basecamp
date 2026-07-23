@@ -1,0 +1,73 @@
+Every HTTP request carries a **verb** that says what you want to do, and every response carries a **number** that says how it went. Learn these two small vocabularies and you can read most of what flows between a client and a server.
+
+## Methods: the verbs
+
+<Analogy
+  real="At a library counter you might: borrow a book, donate a new one, update your address, or cancel a membership. Four different verbs, one counter."
+  tech="An HTTP method is the verb of a request: GET (read), POST (create), PUT (update), DELETE (remove)."
+>
+  The method tells the server which *kind* of action you're asking for — before it even looks at the details.
+</Analogy>
+
+The four you'll meet constantly map neatly onto four everyday actions — a pattern so common it has a nickname, <KeyTerm def="Create, Read, Update, Delete — the four basic operations on data.">CRUD</KeyTerm>:
+
+- **GET** — *read* something. &ldquo;Show me the coaches.&rdquo; (Create → Read → Update → Delete)
+- **POST** — *create* something new. &ldquo;Add this booking.&rdquo;
+- **PUT** / **PATCH** — *update* something that exists. &ldquo;Change this booking's time.&rdquo;
+- **DELETE** — *remove* something. &ldquo;Cancel this booking.&rdquo;
+
+<Callout variant="info" title="GET just reads; POST changes things">
+  A useful instinct: <strong>GET</strong> should only *look* and never change anything, while <strong>POST</strong>, <strong>PUT</strong>, and <strong>DELETE</strong> *change* data. That's why refreshing a page (a GET) is safe, but your browser warns you before re-submitting a form (a POST).
+</Callout>
+
+## Status codes: the result
+
+The response comes back with a <KeyTerm def="A 3-digit number summarising how a request went, like 200 (OK) or 404 (Not Found).">status code</KeyTerm> — a three-digit number that summarises what happened. They fall into ranges you can read at a glance:
+
+- **2xx — Success.** It worked. `200 OK`, `201 Created`.
+- **3xx — Redirect.** &ldquo;It moved; look over here.&rdquo;
+- **4xx — You made a mistake.** `404 Not Found`, `401 Unauthorized`, `403 Forbidden`.
+- **5xx — The server made a mistake.** `500 Internal Server Error`.
+
+<Analogy
+  real="Traffic lights: green means go, yellow means adjust, red means stop. You read the colour instantly without thinking."
+  tech="Status code ranges work the same way: 2xx green (success), 4xx/5xx red (something's wrong). The first digit tells you almost everything."
+/>
+
+The single most useful thing to remember: **4xx is the client's fault, 5xx is the server's fault.** A `404` means *you* asked for something that isn't there; a `500` means the *server* tripped over its own code.
+
+## Try it
+
+Send a few requests below. Watch how the method and the status code change together — and note which requests *read* data versus *change* it.
+
+<ApiSimulator />
+
+<Quiz
+  id="web-language/methods-and-status#q1"
+  question="You want to add a brand-new booking to the system. Which method fits?"
+  options={[
+    { text: "POST — you're creating something new", correct: true },
+    { text: "GET — you're just reading" },
+    { text: "DELETE — you're removing something" },
+  ]}
+  explanation="Creating new data is a POST. GET only reads; DELETE removes. (Create-Read-Update-Delete → POST-GET-PUT-DELETE.)"
+/>
+
+<Quiz
+  id="web-language/methods-and-status#q2"
+  question="A request comes back with 404. What does that tell you?"
+  options={[
+    { text: "The client asked for something that doesn't exist", correct: true },
+    { text: "The server's own code crashed", correct: false },
+    { text: "The request succeeded perfectly" },
+  ]}
+  explanation="404 is a 4xx code — a client-side problem: you asked for a resource that isn't there. A server crash would be a 5xx, like 500."
+/>
+
+## Recap
+
+- The **method** is the verb: **GET** (read), **POST** (create), **PUT** (update), **DELETE** (remove) — the <KeyTerm def="Create, Read, Update, Delete.">CRUD</KeyTerm> actions.
+- The **status code** is the result: **2xx** success, **3xx** redirect, **4xx** your mistake, **5xx** the server's mistake.
+- Golden rule: **4xx = client's fault, 5xx = server's fault.**
+
+Now, who's actually on the other end answering these requests in a structured way? That's an **API**.

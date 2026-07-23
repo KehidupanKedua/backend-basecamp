@@ -1,0 +1,75 @@
+Your app is live and people love it — so many people that one server starts to strain. Handling growth gracefully is called **scaling**, and a few well-worn tricks make apps feel fast even under heavy load.
+
+## Two ways to scale: bigger, or more
+
+<Analogy
+  real="A busy bakery has two options: buy one enormous oven, or add several normal ovens side by side. Beyond a point, more ovens beats one giant one."
+  tech="You can scale up (a more powerful server) or scale out (more servers working together). At scale, 'more' usually wins."
+>
+  Scaling <strong>up</strong> = a bigger machine. Scaling <strong>out</strong> = more machines. Most large apps scale out.
+</Analogy>
+
+<KeyTerm def="Making an app handle more load — either with a more powerful machine (up) or more machines (out).">Scaling</KeyTerm> up eventually hits a ceiling (there's only so big one oven gets), so busy apps <KeyTerm def="Adding more machines that share the work, rather than making one machine bigger.">scale out</KeyTerm> across many servers.
+
+## The load balancer: the host at the door
+
+Add more servers and something has to decide which one handles each request. That's a <KeyTerm def="A component that spreads incoming requests across several servers so no single one is overwhelmed.">load balancer</KeyTerm>.
+
+<Analogy
+  real="A restaurant host seats guests across all the sections evenly, so no single waiter is buried while others stand idle."
+  tech="A load balancer spreads incoming requests across your servers, so no single one gets overwhelmed."
+/>
+
+## Caching: keep the popular stuff handy
+
+The fastest work is the work you don't repeat. <KeyTerm def="Temporarily storing the result of expensive work so it can be reused instantly instead of recomputed.">Caching</KeyTerm> saves the result of something expensive so it can be served instantly next time.
+
+<Analogy
+  real="A café keeps the most-ordered pastries on the front counter instead of baking each one to order. Popular = ready in seconds."
+  tech="A cache keeps frequently-requested data ready, so the server skips the slow work of fetching or computing it again."
+>
+  &ldquo;Why is this page suddenly fast?&rdquo; is very often &ldquo;because it's cached.&rdquo;
+</Analogy>
+
+## CDNs: warehouses close to customers
+
+A <KeyTerm def="A Content Delivery Network — servers spread worldwide that serve content from a location near each user.">CDN</KeyTerm> takes caching global. Instead of every user fetching images and files from one distant server, copies live in data centres around the world, close to each visitor.
+
+<Analogy
+  real="A retailer keeps regional warehouses so your order ships from nearby, not from the other side of the planet."
+  tech="A CDN stores copies of your site's files worldwide, so each visitor is served from a location near them — much faster."
+/>
+
+<Callout variant="info" title="This is why static sites feel instant">
+  Backend Basecamp's pages are pre-built and served from a CDN, so wherever you are, the nearest data centre hands them over almost immediately. Fast by design, not by luck.
+</Callout>
+
+<Quiz
+  id="infrastructure/scaling-and-performance#q1"
+  question="A page suddenly loads much faster than the expensive database work behind it should allow. What's the most likely reason?"
+  options={[
+    { text: "The result is cached, so the slow work is skipped and served instantly", correct: true },
+    { text: "The database got emotionally motivated" },
+    { text: "The internet is faster on Tuesdays" },
+  ]}
+  explanation="Caching stores the result of expensive work so repeat requests are served instantly. 'Why is this fast?' is very often 'because it's cached.'"
+/>
+
+<Quiz
+  id="infrastructure/scaling-and-performance#q2"
+  question="What does a load balancer do?"
+  options={[
+    { text: "Spreads incoming requests across multiple servers so none is overwhelmed", correct: true },
+    { text: "Makes a single server physically heavier" },
+    { text: "Stores passwords securely" },
+  ]}
+  explanation="A load balancer is the host at the door, seating each request at whichever server has capacity — the key to scaling out across many machines."
+/>
+
+## Recap
+
+- <KeyTerm def="Handling more load.">Scaling</KeyTerm> up = bigger machine; out = more machines (usually the winner at size).
+- A <KeyTerm def="Spreads requests across servers.">load balancer</KeyTerm> distributes requests so no server drowns.
+- <KeyTerm def="Reusing saved results.">Caching</KeyTerm> and <KeyTerm def="Global cached copies near users.">CDNs</KeyTerm> make apps feel fast by not repeating work and serving from nearby.
+
+Even the best-run app hits trouble sometimes. The final infrastructure skill: knowing what happens when things break.

@@ -1,0 +1,66 @@
+Here's a plot twist: your backend, which spends all day answering clients, is *itself* a client of other services. Almost no app is an island.
+
+<Analogy
+  real="A restaurant doesn't grow its own coffee, print its own receipts, or run its own courier fleet. It hires specialists — a roaster, a card-machine company, a delivery service — and focuses on the food."
+  tech="Your backend doesn't build its own payments, email, or maps. It calls specialist services' APIs and focuses on your app's actual job."
+>
+  Standing on other services' shoulders is how small teams ship big things.
+</Analogy>
+
+## Your backend as a customer
+
+When your server needs to do something specialised, it sends a request to a <KeyTerm def="An outside company's service that your app uses via its API — like payments, email, or SMS.">third-party service</KeyTerm> — using exactly the request/response pattern you already know:
+
+- Take a payment → call **Stripe's** API
+- Send an email → call an email service's API
+- Send a WhatsApp or text → call a messaging API
+- Show a map or address → call a maps API
+
+Your backend is the client now; the specialist is the server. (This is precisely what a Zapier or n8n &ldquo;step&rdquo; is doing under the hood — calling one service's API on your behalf.)
+
+## Webhooks: don't call us, we'll call you
+
+Sometimes *you* need to know when something happens on the other side — a payment cleared, a message replied. You could keep asking &ldquo;is it done yet? is it done yet?&rdquo; — but that's wasteful.
+
+<Analogy
+  real="Instead of repeatedly opening the front door to check if a parcel arrived, you fit a doorbell. The courier rings it the moment they're there."
+  tech="Instead of repeatedly asking a service 'anything new?', you give it a webhook — a URL it calls the instant something happens."
+>
+  Polling is opening the door every minute. A webhook is a doorbell: you're notified exactly when there's something to know.
+</Analogy>
+
+A <KeyTerm def="A URL another service calls automatically when an event happens, so your app is notified instead of having to keep asking.">webhook</KeyTerm> flips the direction: the other service sends *your* server a request when an event occurs. If you've ever built an n8n or Zapier flow that starts &ldquo;when a message is received,&rdquo; that trigger is a webhook.
+
+<Callout variant="info" title="You've already used both directions">
+  Calling an API (you → them) and receiving a webhook (them → you) are the two halves of how services talk. Every automation you've wired up is some mix of these two moves.
+</Callout>
+
+<Quiz
+  id="server-logic/talking-to-services#q1"
+  question="Your app needs to send appointment reminders by text message. What's the usual approach?"
+  options={[
+    { text: "Call a specialist messaging service's API, rather than building a texting system from scratch", correct: true },
+    { text: "Build your own global phone network" },
+    { text: "Store the reminders in the frontend and hope" },
+  ]}
+  explanation="Sending texts is a solved, specialised problem — your backend calls a messaging service's API, just like it calls payments or maps."
+/>
+
+<Quiz
+  id="server-logic/talking-to-services#q2"
+  question="What's the point of a webhook?"
+  options={[
+    { text: "Another service notifies your app the moment an event happens, so you don't have to keep asking", correct: true },
+    { text: "It makes your website load images faster" },
+    { text: "It's a special kind of database index" },
+  ]}
+  explanation="A webhook is a doorbell: the other service calls your URL when something happens, instead of your app repeatedly polling to check."
+/>
+
+## Recap
+
+- Your backend is also a **client**, calling <KeyTerm def="Outside services used via their APIs.">third-party services</KeyTerm> (payments, email, SMS, maps) instead of rebuilding them.
+- A <KeyTerm def="A URL a service calls when an event happens, to notify your app.">webhook</KeyTerm> reverses the flow: the service rings your doorbell when something happens.
+- Together, outbound API calls and inbound webhooks are how apps cooperate.
+
+Let's put the whole server story together with a hands-on practice.

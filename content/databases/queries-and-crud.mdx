@@ -1,0 +1,72 @@
+A database full of data is only useful if you can ask it questions. Those questions are called **queries**, and they follow a surprisingly readable pattern.
+
+<Analogy
+  real="Asking a librarian: 'Please bring me the titles of every mystery novel published after 2020.' Precise request in, exactly the right stack of books out."
+  tech="A query is a precise request to the database: 'Give me the names of every coach whose sport is Tennis.' Precise request in, exactly the right rows out."
+>
+  You don't wander the shelves yourself — you describe what you want, and the database fetches it.
+</Analogy>
+
+## The four things you can ask: CRUD
+
+Almost everything you do to data is one of four actions — the <KeyTerm def="Create, Read, Update, Delete — the four basic operations on stored data.">CRUD</KeyTerm> operations you met back in Level 2:
+
+- **Create** a new row (add a coach)
+- **Read** existing rows (list the coaches)
+- **Update** a row (change a coach's rate)
+- **Delete** a row (remove a coach)
+
+If that feels familiar, it should — those map directly onto the `POST`, `GET`, `PUT`, and `DELETE` requests from earlier. A request often becomes a query.
+
+## Reading a query (you don't have to write one)
+
+In SQL, a &ldquo;read&rdquo; query is called a `SELECT`. Here's one — read it left to right like a sentence:
+
+```sql
+SELECT name
+FROM coaches
+WHERE sport = 'Tennis'
+```
+
+It says: **select** the `name` — **from** the `coaches` table — **where** the `sport` equals `'Tennis'`. In plain English: &ldquo;Give me the names of all the tennis coaches.&rdquo; That's genuinely most of it. You can now half-read real database queries.
+
+## Why some questions are instant: indexes
+
+Imagine finding every mention of &ldquo;persistence&rdquo; in a 900-page book. Without help you'd scan every page. *With* the index at the back, you jump straight there.
+
+A database <KeyTerm def="A helper structure that lets the database find matching rows quickly, without scanning every row.">index</KeyTerm> does exactly that. Put one on the `sport` column and the database can find all tennis coaches instantly, instead of checking every single row. It's the difference between a snappy app and a sluggish one at scale.
+
+<Callout variant="tip" title="A phrase you can now use">
+  If a developer says &ldquo;that page is slow because the query isn't indexed,&rdquo; you now know what they mean: the database is scanning every row instead of jumping straight to the answer.
+</Callout>
+
+<Quiz
+  id="databases/queries-and-crud#q1"
+  question="What does this query ask for?  SELECT name FROM coaches WHERE sport = 'Swimming'"
+  options={[
+    { text: "The names of all coaches whose sport is Swimming", correct: true },
+    { text: "Every column of every coach, no matter the sport" },
+    { text: "It deletes all the swimming coaches" },
+  ]}
+  explanation="SELECT name (the field) FROM coaches (the table) WHERE sport = 'Swimming' (the filter) → the names of the swimming coaches. SELECT only reads; it never deletes."
+/>
+
+<Quiz
+  id="databases/queries-and-crud#q2"
+  question="What problem does adding an index solve?"
+  options={[
+    { text: "It lets the database find matching rows quickly instead of scanning every row", correct: true },
+    { text: "It makes the data look nicer in the dashboard" },
+    { text: "It permanently sorts the table alphabetically for users" },
+  ]}
+  explanation="An index is like the index at the back of a book: it lets lookups jump straight to matching rows, which is what keeps queries fast as data grows."
+/>
+
+## Recap
+
+- A <KeyTerm def="A precise request to a database for data or a change.">query</KeyTerm> is how you ask a database for what you want.
+- Everything reduces to <KeyTerm def="Create, Read, Update, Delete.">CRUD</KeyTerm> — the same four actions as HTTP methods.
+- A `SELECT ... FROM ... WHERE ...` reads like a sentence.
+- An <KeyTerm def="A structure that speeds up finding rows.">index</KeyTerm> keeps lookups fast as data grows.
+
+Time to design a little database yourself.

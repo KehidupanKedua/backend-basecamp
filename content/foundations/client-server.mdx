@@ -1,0 +1,77 @@
+In the last lesson we split every app into a frontend you see and a backend you don't. But those two halves are constantly *talking* to each other. That conversation follows a simple, universal pattern called the **client–server model** — and once you see it, you'll spot it everywhere.
+
+<Analogy
+  real="You sit at a table and tell the waiter your order. The waiter carries it to the kitchen. The kitchen cooks it and sends the dish back out to you."
+  tech="Your browser (the client) sends a request to a server. The server does the work and sends a response back."
+>
+  You never enter the kitchen, and the kitchen never sits at your table. They only ever exchange **orders** and **dishes** — requests and responses.
+</Analogy>
+
+## Two roles: client and server
+
+The whole model has just two players.
+
+The <KeyTerm def="The thing that asks — usually a browser or app on the user's device. It sends requests and displays what comes back.">client</KeyTerm> is whoever is *asking*. Most of the time that's a web browser, but it could be a phone app, or even another server. The client's move is always the same: send a request, wait, show the result.
+
+The <KeyTerm def="An always-on computer that waits for requests and sends back responses. 'Server' can mean the machine or the program running on it.">server</KeyTerm> is whoever is *answering*. It sits quietly, always on, waiting. When a request arrives, it figures out what's being asked, does the work, and sends something back.
+
+<Callout variant="info" title="'Server' is a role, not a mystery box">
+  A server is just a computer running a program that waits for requests. It usually has no screen or keyboard and lives in a data center, but there's nothing magical about it — your own laptop can act as a server while you build a site.
+</Callout>
+
+## The request–response cycle
+
+Every interaction is one round-trip: a <KeyTerm def="A message from the client to the server asking for data or an action, e.g. 'give me this page' or 'save this booking'.">request</KeyTerm> out, and a <KeyTerm def="The server's reply to a request — the data, page, or confirmation the client asked for (or an error).">response</KeyTerm> back.
+
+Picture loading your email:
+
+1. You click your inbox. The **client** sends a request: *"Give me the latest messages for this account."*
+2. The **server** receives it, checks you're allowed, fetches your messages from the database.
+3. The **server** sends a **response**: the list of messages.
+4. The **client** takes that data and draws your inbox on screen.
+
+That's it. Zoom into almost anything an app does — posting a comment, liking a photo, booking a coaching call — and you'll find this same out-and-back rhythm.
+
+<Callout variant="tip" title="One request, one response">
+  A server doesn't randomly send things to your browser out of nowhere. The client asks, the server answers — one for one. (There *are* special techniques for live updates, like a chat pinging you, but they're built on top of this basic idea.)
+</Callout>
+
+<Quiz
+  id="foundations/client-server#q1"
+  question="You open a weather app and it shows today's forecast. Who played the 'client' role?"
+  options={[
+    { text: "The weather app on your phone — it sent the request", correct: true },
+    { text: "The weather company's server — it has all the data" },
+    { text: "The database where forecasts are stored" },
+  ]}
+  explanation="The client is whoever asks. Your app sent the request for the forecast; the company's server answered it. Being data-rich doesn't make something the client."
+/>
+
+## Why this model is everywhere
+
+The beauty of client–server is that the two sides are **loosely coupled** — they only agree on the shape of the requests and responses, nothing more. That has big consequences:
+
+- **One backend, many clients.** The same server can answer a website, an iPhone app, and an Android app. Each is just another client sending requests.
+- **The server stays in control.** Rules and data live on the server, where users can't tamper with them.
+- **Either side can change independently.** You can redesign the frontend without touching the backend, as long as they still speak the same request/response language.
+
+That shared language has a name — **HTTP** — and it's the star of the next level.
+
+<Quiz
+  id="foundations/client-server#q2"
+  question="True or false: a single backend server can serve both a website and a mobile app at the same time."
+  options={[
+    { text: "True — each is just another client sending requests", correct: true },
+    { text: "False — every app needs its own separate backend" },
+  ]}
+  explanation="True. Because clients and servers only agree on the request/response format, any number of different clients can talk to the same backend."
+/>
+
+## Recap
+
+- The **client–server model** describes the constant conversation between the two halves of an app.
+- The **client** asks (a browser or app); the **server** answers (an always-on computer).
+- Every interaction is a **request** out and a **response** back — one round-trip.
+- Because the two sides only share a language, **one backend can serve many different clients**.
+
+You now have the core mental model of the entire web. Next, we'll follow a single click as it travels across the internet to reach a server — domains, DNS, and all.

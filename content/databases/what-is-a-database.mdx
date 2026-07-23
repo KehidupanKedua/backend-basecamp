@@ -1,0 +1,58 @@
+We keep saying data &ldquo;lives&rdquo; in the backend, remembered between visits. Now let's meet the thing that actually remembers it: the **database**.
+
+<Analogy
+  real="A warehouse with labelled shelves and a strict inventory system. Anything put away can be found again later, thousands of staff can access it at once, and nothing gets lost."
+  tech="A database stores an app's data on disk in an organised way, so it can be found again, read and written by many users at once, safely and fast."
+>
+  A note on a whiteboard is fine until someone wipes it. A warehouse with a logged inventory is how you actually keep things.
+</Analogy>
+
+## Why not just a spreadsheet?
+
+Honestly? For something small, a spreadsheet *is* a database — Google Sheets or Airtable are databases with a friendly face, and you may already use them. The difference shows up at scale:
+
+- **Many people at once.** A database safely handles thousands of simultaneous reads and writes without two people clobbering each other's changes.
+- **Rules it enforces.** It can guarantee every booking has a valid coach, or that no two accounts share an email.
+- **Speed at size.** Finding one record among ten million is instant — a spreadsheet would crawl.
+
+## The key idea: persistence
+
+The word to hold onto is <KeyTerm def="Data that is saved to disk so it survives restarts and outlives the current moment.">persistence</KeyTerm> — data that's written down and survives. It's the difference between short-term and long-term memory:
+
+- **Memory (RAM)** is a whiteboard: fast, but wiped the moment the server restarts.
+- **A database** is a notebook: written to disk, still there tomorrow.
+
+<Callout variant="success" title="One-line definition">
+  A <KeyTerm def="An organised, persistent store of data that many users can read and write safely and quickly.">database</KeyTerm> is an app's long-term, organised memory — persistent, shared, and fast.
+</Callout>
+
+<Quiz
+  id="databases/what-is-a-database#q1"
+  question="An app 'forgets' everything whenever the server restarts. What's most likely missing?"
+  options={[
+    { text: "It's only keeping data in memory, not persisting it to a database", correct: true },
+    { text: "The frontend colors are wrong" },
+    { text: "It has too many users" },
+  ]}
+  explanation="If a restart wipes the data, it was living in memory (the whiteboard). Persisting it to a database (the notebook) is what makes it survive."
+/>
+
+<Quiz
+  id="databases/what-is-a-database#q2"
+  question="Why might a growing app move from a spreadsheet to a 'real' database?"
+  multiple
+  options={[
+    { text: "To safely handle many people reading and writing at the same time", correct: true },
+    { text: "To find one record among millions instantly", correct: true },
+    { text: "To make the spreadsheet cells more colorful" },
+  ]}
+  explanation="Databases shine at concurrency, speed at scale, and enforcing rules — exactly where spreadsheets start to struggle."
+/>
+
+## Recap
+
+- A <KeyTerm def="An organised, persistent, shared store of data.">database</KeyTerm> is an app's long-term memory.
+- <KeyTerm def="Saving data so it survives restarts.">Persistence</KeyTerm> — writing to disk — is the whole point; memory alone forgets.
+- Small data can live in a spreadsheet; at scale you want a real database for concurrency, speed, and rules.
+
+Databases come in two broad flavours. Next, we'll compare them: **SQL vs NoSQL.**

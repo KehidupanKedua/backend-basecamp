@@ -1,0 +1,65 @@
+You keep hearing the word **API**. It sounds technical, but the idea is one you use every time you sit down to eat out.
+
+<Analogy
+  real="A restaurant menu. It lists exactly what you can order and how to ask for it. You don't walk into the kitchen or explain how to cook — you just order from the menu, and the kitchen handles the rest."
+  tech="An API is a menu of requests one program offers to others. You call a listed request; the program does the work behind the scenes and hands back a result."
+>
+  The menu is a promise: &ldquo;here's what you can ask for, and here's what you'll get back.&rdquo; You never need to see the kitchen.
+</Analogy>
+
+## What an API actually is
+
+<KeyTerm def="Application Programming Interface — a defined set of requests one program offers so other programs can use its data or features.">API</KeyTerm> stands for Application Programming Interface. Strip away the jargon and it's just **a defined menu of requests** one program agrees to answer. It's a *contract*: if you ask in the agreed way, you'll get a predictable result — without ever needing to know how the other side works inside.
+
+This is how software is built today. Almost no app does everything itself:
+
+- A shop uses **Stripe's** API to take payments.
+- A delivery app uses a **maps** API to show routes.
+- A weather widget calls a **weather** API for the forecast.
+
+Each app is a customer ordering from other apps' menus.
+
+## Endpoints: the menu items
+
+Each specific thing you can request is an <KeyTerm def="A single URL in an API that you can send a request to, representing one resource or action.">endpoint</KeyTerm> — one dish on the menu. An endpoint is a combination of a method and a path, like `GET /coaches` (&ldquo;list the coaches&rdquo;) or `POST /bookings` (&ldquo;create a booking&rdquo;).
+
+The set of endpoints below *is* a small API. Order from its menu:
+
+<ApiSimulator />
+
+Notice you never see how the server finds a coach or saves a booking — you just send a request from the menu and get a structured reply. That hidden kitchen is exactly the point.
+
+<Callout variant="tip" title="You've already used APIs">
+  Every time a Webflow, Zapier, or n8n integration &ldquo;connects to&rdquo; another service, it's calling that service's API — sending requests to its endpoints on your behalf. You've been ordering from these menus all along.
+</Callout>
+
+<Quiz
+  id="web-language/apis#q1"
+  question="In the restaurant analogy, what is an API?"
+  options={[
+    { text: "The menu — the list of things you can order and how to ask for them", correct: true },
+    { text: "The kitchen — where the cooking secretly happens" },
+    { text: "The customer eating the meal" },
+  ]}
+  explanation="The API is the menu: the agreed list of requests you can make. The 'kitchen' (the server's inner workings) stays hidden — that's the whole benefit."
+/>
+
+<Quiz
+  id="web-language/apis#q2"
+  question="Why do most apps call other companies' APIs instead of building everything themselves?"
+  multiple
+  options={[
+    { text: "They can reuse specialised services (payments, maps, email) instead of rebuilding them", correct: true },
+    { text: "It lets each app focus on what it's actually good at", correct: true },
+    { text: "It makes the app impossible for users to open" },
+  ]}
+  explanation="APIs let apps stand on each other's shoulders — reusing hard, specialised work (like payments or maps) so each team can focus on their own product."
+/>
+
+## Recap
+
+- An <KeyTerm def="A defined menu of requests one program offers to others.">API</KeyTerm> is a menu of requests one program offers — a contract for asking and receiving, with the inner workings hidden.
+- Each item on the menu is an <KeyTerm def="A single request URL in an API.">endpoint</KeyTerm> (a method + a path).
+- Modern apps are built by calling each other's APIs — payments, maps, email, and more.
+
+Every one of those responses carried data back. In the next lesson we'll read the format that data almost always arrives in: **JSON**.

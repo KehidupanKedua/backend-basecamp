@@ -1,0 +1,63 @@
+You've met methods, status codes, endpoints, and JSON. The last piece of Level 2 isn't a new mechanism — it's a *style*. Most APIs are designed in a common pattern called **REST**, and knowing it means that once you've used one API, you can often guess how the next one works.
+
+<Analogy
+  real="Table manners. There's no law forcing you to keep your napkin on your lap, but almost everyone follows the same conventions — so you can sit at any table and know roughly what to do."
+  tech="REST is a widely followed convention for designing APIs. Nothing forces it, but because most teams follow it, you can approach a new API and guess how it behaves."
+>
+  A shared style you can rely on, not a rule enforced by anyone. That predictability is the whole point.
+</Analogy>
+
+## The core idea: resources + verbs
+
+<KeyTerm def="A popular style for designing APIs around resources (nouns) acted on by HTTP methods (verbs).">REST</KeyTerm> organises an API around <KeyTerm def="A type of thing an API exposes, named by a noun, like coaches or bookings.">resources</KeyTerm> — the *nouns* of your app, like coaches or bookings. Each resource lives at a predictable URL, and you act on it with the HTTP methods you already know:
+
+- `GET /coaches` — read the list of coaches
+- `GET /coaches/1` — read one specific coach
+- `POST /coaches` — create a new coach
+- `PUT /coaches/1` — update coach 1
+- `DELETE /coaches/1` — remove coach 1
+
+See the pattern? **Nouns in the URL, verbs in the method.** Once you know a REST API has a `/coaches` resource, you can already guess how to create, read, update, and delete one — without reading the docs.
+
+<Callout variant="success" title="Why this matters to you">
+  REST's predictability is a gift for non-engineers. When a developer says &ldquo;it's a REST API,&rdquo; you can reasonably ask &ldquo;so is there a `/bookings` endpoint? Can we `GET` a single one?&rdquo; — and be speaking their language.
+</Callout>
+
+## It's not the only style
+
+REST is the most common, but you may hear two others — just know what they're *for*:
+
+- **GraphQL** — instead of many fixed endpoints, you send one query describing *exactly* the fields you want, and get back exactly that. Handy when different screens need different slices of data.
+- **gRPC** — a fast, compact style used mostly for servers talking to *other servers* behind the scenes.
+
+You don't need to use these; just recognise the names so they don't intimidate you in a meeting.
+
+<Quiz
+  id="web-language/rest#q1"
+  question="A REST API has a resource at /bookings. Based on the REST style, how would you most likely fetch a single booking with id 42?"
+  options={[
+    { text: "GET /bookings/42", correct: true },
+    { text: "POST /getBooking?id=42" },
+    { text: "DELETE /bookings" }
+  ]}
+  explanation="REST puts the noun in the URL and the verb in the method: GET (read) /bookings/42 (that specific booking). That guessability is exactly what REST gives you."
+/>
+
+<Quiz
+  id="web-language/rest#q2"
+  question="What best describes REST?"
+  options={[
+    { text: "A widely followed convention for structuring APIs — not a strict law", correct: true },
+    { text: "A programming language for building servers" },
+    { text: "A type of database" }
+  ]}
+  explanation="REST is a style — a shared convention (like table manners). It's not a language or a database; it's a way of organising an API around resources and methods."
+/>
+
+## Recap
+
+- <KeyTerm def="A common convention for designing APIs around resources and HTTP methods.">REST</KeyTerm> is a *style*, not a rule — but because it's so common, it makes APIs predictable.
+- It organises things around <KeyTerm def="A type of thing an API exposes, named by a noun.">resources</KeyTerm> (nouns in the URL) acted on by methods (verbs).
+- **GraphQL** and **gRPC** are alternative styles worth recognising by name.
+
+Time to bring the whole level together and read a real response yourself.

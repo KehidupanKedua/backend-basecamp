@@ -1,0 +1,49 @@
+Time to put Level 1 together. You've met the frontend and backend, the client–server conversation, DNS and IP addresses, and the layers of the stack. Let's prove it stuck.
+
+## Challenge: order the journey
+
+Below are the steps that happen when you click a link and a page loads — but they're scrambled. Click them in the correct order, from your click to the finished page on screen.
+
+<OrderingChallenge
+  id="foundations/practice-trace-a-request#order"
+  prompt="A user clicks a link to open a page. Put the steps in the order they actually happen."
+  steps={[
+    "You click a link in your browser (the client)",
+    "DNS translates the domain name into an IP address",
+    "Your browser sends a request to that server",
+    "The server runs its logic and reads the database",
+    "The server sends a response back across the internet",
+    "Your browser renders the page you see",
+  ]}
+/>
+
+Getting the order right means you can trace data through an entire system — a genuinely useful skill when talking to developers about where something might be going wrong.
+
+## Quick review
+
+<Quiz
+  id="foundations/practice-trace-a-request#q1"
+  question="Someone says 'the site is down — the frontend loads but no data shows up.' Which layer is the more likely suspect?"
+  options={[
+    { text: "The backend or database — the frontend clearly rendered, but its request for data failed", correct: true },
+    { text: "The CSS — the colors must be broken" },
+    { text: "The user's keyboard" },
+  ]}
+  explanation="If the page itself appears but data is missing, the frontend is working — the problem is more likely in the backend or database that should have supplied the data."
+/>
+
+<Quiz
+  id="foundations/practice-trace-a-request#q2"
+  question="True or false: the same backend can serve a website, an iPhone app, and an Android app."
+  options={[
+    { text: "True — each app is just another client sending requests", correct: true },
+    { text: "False — each needs a completely separate backend" },
+  ]}
+  explanation="True. Because clients and servers only agree on the request/response language, one backend can answer many different clients."
+/>
+
+<Callout variant="success" title="Level 1 complete">
+  You can now picture where data lives, who does the work, and how a request travels end to end. That mental model is the foundation everything else builds on.
+</Callout>
+
+Next up, **Level 2** zooms into the actual *language* clients and servers speak — HTTP, status codes, APIs, and the JSON that carries data between them. This is where the vocabulary really starts to click.

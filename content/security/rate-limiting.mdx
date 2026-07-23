@@ -1,0 +1,54 @@
+Not every threat is a clever hack. Some are just *too much of something* — thousands of password guesses, or a flood of requests that overwhelms the server. The defence against volume is **rate limiting**.
+
+<Analogy
+  real="A club bouncer won't let you sprint in and out fifty times a minute. There's a sensible limit on how often you can re-enter — it keeps things orderly and stops troublemakers."
+  tech="Rate limiting caps how many requests someone can make in a given time. Go over the limit and you're told to slow down."
+>
+  A normal guest never notices the limit. Only someone hammering the door does.
+</Analogy>
+
+## What it protects against
+
+<KeyTerm def="Capping how many requests a user or client can make in a period of time, to prevent abuse and overload.">Rate limiting</KeyTerm> quietly defends against several problems at once:
+
+- **Brute-force attacks** — an attacker trying thousands of password guesses gets throttled after a few tries.
+- **Abuse** — one client can't hog all the server's capacity.
+- **Accidental overload** — a buggy script stuck in a loop gets capped instead of taking everything down.
+
+## Why APIs use keys and quotas
+
+This is also why third-party APIs give you an **API key** and a **quota** (say, 1,000 requests a day). The key identifies who's calling, and the quota caps how much they can use. It keeps the service fair and stable for everyone — and it's why an integration might suddenly return &ldquo;too many requests&rdquo; if it goes haywire.
+
+<Callout variant="info" title="The status code to recognise">
+  When you hit a rate limit, the server replies with <strong>429 Too Many Requests</strong> — a 4xx code meaning &ldquo;that's on you: slow down.&rdquo; If an integration starts returning 429s, it's asking for a breather, not broken.
+</Callout>
+
+<Quiz
+  id="security/rate-limiting#q1"
+  question="How does rate limiting help against someone trying to guess a password?"
+  options={[
+    { text: "It caps how many attempts they can make in a short time, so they can't try thousands quickly", correct: true },
+    { text: "It makes the password longer automatically" },
+    { text: "It emails the attacker a warning" },
+  ]}
+  explanation="Brute-forcing relies on making huge numbers of attempts fast. Rate limiting throttles them after a few tries, making the attack impractical."
+/>
+
+<Quiz
+  id="security/rate-limiting#q2"
+  question="An integration suddenly starts getting '429 Too Many Requests' responses. What's happening?"
+  options={[
+    { text: "It's exceeding the API's rate limit and is being asked to slow down", correct: true },
+    { text: "The server has permanently crashed" },
+    { text: "The data was deleted" },
+  ]}
+  explanation="429 is the rate-limit code: the client is sending too many requests too fast. The fix is to slow down or spread the requests out — nothing is broken."
+/>
+
+## Recap
+
+- <KeyTerm def="Capping how many requests are allowed in a time window.">Rate limiting</KeyTerm> defends against brute-force, abuse, and accidental overload.
+- API **keys** identify callers and **quotas** cap their usage — keeping shared services fair.
+- **429 Too Many Requests** means &ldquo;slow down,&rdquo; not &ldquo;broken.&rdquo;
+
+Time to put your security instincts to the test.

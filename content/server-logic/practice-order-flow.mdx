@@ -1,0 +1,49 @@
+Let's trace a real booking through the server's logic — and then spot what goes wrong when a step is skipped.
+
+## Challenge: order the server's steps
+
+A client sends &ldquo;book Maya at 3pm.&rdquo; Put the server's handling in the order it should actually happen — remember the recipe: receive, check, act, respond.
+
+<OrderingChallenge
+  id="server-logic/practice-order-flow#order"
+  prompt="A booking request arrives. Put the server's steps in the right order."
+  steps={[
+    "Receive the request (book Maya at 3pm)",
+    "Validate the input — is a coach and a time provided, and is the user logged in?",
+    "Check the database — is that slot still free?",
+    "Reserve the slot and save the booking",
+    "Send a confirmation response back to the client",
+  ]}
+/>
+
+The order matters enormously: check *before* you act. Reserving a slot before confirming it's free is exactly how two people end up booked into the same 3pm.
+
+## Spot the missing check
+
+<Quiz
+  id="server-logic/practice-order-flow#q1"
+  question="A booking app sometimes lets two clients book the exact same slot. Which step was most likely skipped or done in the wrong order?"
+  options={[
+    { text: "Checking the database that the slot is still free — before reserving it", correct: true },
+    { text: "Making the confirmation email prettier" },
+    { text: "Choosing a nicer font for the button" },
+  ]}
+  explanation="Double-bookings almost always mean the 'is this slot still free?' check was missing or ran too late. Validate and check the rules before doing the work."
+/>
+
+<Quiz
+  id="server-logic/practice-order-flow#q2"
+  question="The app also needs to text the client a reminder the day before. How does the server most likely do that?"
+  options={[
+    { text: "Call a messaging service's API from the backend", correct: true },
+    { text: "Store the reminder in the database and hope the client checks it" },
+    { text: "Ask the frontend to send the text while nobody is on the page" },
+  ]}
+  explanation="Sending messages is a job for a specialist third-party service; the backend calls its API. The frontend can't be relied on — the user isn't even there."
+/>
+
+<Callout variant="success" title="Level 4 complete">
+  You've been inside the server: business logic and validation, the building blocks (variables, functions, conditionals), environments and secrets, and how the backend teams up with other services. You can now reason about *why* a backend behaves the way it does.
+</Callout>
+
+Halfway up the mountain. Next, **Level 5** tackles the topic every app owner worries about: **trust and safety — who gets in, and how data is kept secure.**

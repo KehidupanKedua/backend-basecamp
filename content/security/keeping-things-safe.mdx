@@ -1,0 +1,63 @@
+Beyond login, a handful of habits separate a trustworthy app from a leaky one. You don't need to implement them — but recognising them lets you spot when something's off.
+
+## HTTPS: seal the envelope
+
+Plain HTTP is a postcard — anyone who handles it along the way can read it. <KeyTerm def="Encrypted HTTP. Data is scrambled in transit so only the sender and receiver can read it. The 'S' in https://.">HTTPS</KeyTerm> is a sealed, locked envelope.
+
+<Analogy
+  real="You'd mail a bank statement in a sealed envelope, not on the back of a postcard for every courier to read."
+  tech="HTTPS encrypts data as it travels, so passwords and personal details can't be read by anyone in between."
+>
+  The little padlock and the <code>https://</code> mean the envelope is sealed. Any login or payment page must have it.
+</Analogy>
+
+## Never trust user input
+
+The golden rule of backend security: **treat every piece of incoming data as potentially hostile.** Most attacks are just malicious input that wasn't checked.
+
+The classic example is <KeyTerm def="An attack where a malicious user sneaks database commands into a form field, tricking the server into running them.">SQL injection</KeyTerm>: instead of typing a normal name into a form, an attacker types something crafted to trick the database into running *their* command.
+
+<Analogy
+  real="Someone fills the 'name' blank on a form with 'Bob — and also, empty the safe.' A careless clerk just does whatever the form says."
+  tech="If the server pastes raw user input straight into a database command, an attacker can smuggle in their own commands. Treating input as data — never as commands — shuts this down."
+>
+  The fix is to always keep user input as *data*, never let it become *instructions*. Developers call this &ldquo;sanitising&rdquo; or using parameterised queries — you just need to know the danger exists.
+</Analogy>
+
+## Never store secrets in the open
+
+Two recaps worth burning in: passwords are always **hashed**, never plain text; and secret keys live on the **server** in environment variables, never in the frontend or committed to code.
+
+<Callout variant="success" title="The security literacy checklist">
+  You can now sanity-check the basics: Is the login page on <strong>HTTPS</strong>? Are passwords <strong>hashed</strong>? Is all input <strong>validated</strong>, never trusted? Are secrets kept <strong>server-side</strong>? Four questions that catch a huge share of real problems.
+</Callout>
+
+<Quiz
+  id="security/keeping-things-safe#q1"
+  question="What does HTTPS (rather than plain HTTP) protect against?"
+  options={[
+    { text: "Others reading or tampering with data as it travels between browser and server", correct: true },
+    { text: "The website loading too slowly" },
+    { text: "Users forgetting their passwords" },
+  ]}
+  explanation="HTTPS encrypts data in transit — a sealed envelope instead of a postcard — so logins and personal data can't be read or altered along the way."
+/>
+
+<Quiz
+  id="security/keeping-things-safe#q2"
+  question="What's the core idea that prevents attacks like SQL injection?"
+  options={[
+    { text: "Never trust user input — treat it as data to be checked, never as commands to run", correct: true },
+    { text: "Ask users nicely not to be malicious" },
+    { text: "Store the database in the frontend" },
+  ]}
+  explanation="Injection attacks work when raw input is treated as commands. Validating input and keeping it strictly as data (parameterised queries) is what stops them."
+/>
+
+## Recap
+
+- <KeyTerm def="Encrypted HTTP.">HTTPS</KeyTerm> seals data in transit — essential for any login or payment.
+- **Never trust user input** — it's the root of most attacks, including <KeyTerm def="Smuggling database commands through input.">SQL injection</KeyTerm>.
+- Passwords hashed, secrets server-side — always.
+
+One more safety layer protects against sheer volume of abuse: rate limiting.

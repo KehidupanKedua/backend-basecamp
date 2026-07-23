@@ -1,0 +1,61 @@
+You'll hear databases split into two big families: **SQL** and **NoSQL**. The names sound intimidating, but the difference is really about how strict the filing system is.
+
+<Analogy
+  real="A strict filing cabinet where every folder must have the exact same labelled tabs — vs a flexible drawer where each folder can hold whatever makes sense for it."
+  tech="A SQL database enforces a fixed structure for every record. A NoSQL database lets records vary in shape."
+>
+  One trades flexibility for guarantees; the other trades guarantees for flexibility. Neither is &ldquo;better&rdquo; — they fit different jobs.
+</Analogy>
+
+## SQL: the strict spreadsheet
+
+A <KeyTerm def="A database that stores data in tables with a fixed structure, and lets you link tables together. Also called 'relational'.">SQL database</KeyTerm> (also called **relational**) organises data into tables with a fixed <KeyTerm def="The agreed structure of a database — which tables exist and what columns each has.">schema</KeyTerm>: every row in the `coaches` table has the same columns, in the same order. That strictness is a feature — it keeps data clean and makes it easy to *link* tables together (bookings to coaches to payments).
+
+You'll hear names like **PostgreSQL** and **MySQL**. They're the workhorses behind a huge share of the web.
+
+## NoSQL: the flexible drawer
+
+A <KeyTerm def="A family of databases that don't require a fixed table structure — records can vary in shape. Often stores flexible 'documents'.">NoSQL database</KeyTerm> relaxes the rules. The most common kind stores flexible **documents** (which look a lot like JSON), and each one can have different fields. Great when your data is loosely structured or enormous, and you don't need rigid links.
+
+Names here include **MongoDB** and **Firestore**.
+
+## Which would you pick?
+
+A rough rule of thumb:
+
+- **Reach for SQL** when your data is structured and *related* — users, orders, bookings that link together. (Most business apps.)
+- **Reach for NoSQL** when your data is flexible, simple, or massive — event logs, chat messages, product catalogs that vary a lot.
+
+<Callout variant="info" title="You don't have to choose sides">
+  Plenty of real apps use both — a SQL database for the core, structured data and a NoSQL store for something high-volume or flexible. The question is never &ldquo;which is best?&rdquo; but &ldquo;which fits *this* data?&rdquo;
+</Callout>
+
+<Quiz
+  id="databases/sql-vs-nosql#q1"
+  question="Your app has coaches, bookings, and payments that all link to each other, with a consistent structure. Which family is the natural fit?"
+  options={[
+    { text: "SQL (relational) — structured data with clear links between tables", correct: true },
+    { text: "NoSQL — because it's newer" },
+    { text: "Neither can store linked data" },
+  ]}
+  explanation="Structured, related data is exactly what SQL/relational databases are built for. The links between coaches, bookings, and payments are their home turf."
+/>
+
+<Quiz
+  id="databases/sql-vs-nosql#q2"
+  question="What does 'schema' refer to?"
+  options={[
+    { text: "The agreed structure of the data — which tables exist and what columns they have", correct: true },
+    { text: "The color scheme of the admin dashboard" },
+    { text: "A type of server" },
+  ]}
+  explanation="A schema is the blueprint of your data's structure. SQL databases enforce one strictly; NoSQL databases are far more relaxed about it."
+/>
+
+## Recap
+
+- <KeyTerm def="A relational database with a fixed table structure.">SQL</KeyTerm> databases are strict and structured, and excel at *linked* data. (PostgreSQL, MySQL.)
+- <KeyTerm def="A flexible database that doesn't enforce a fixed structure.">NoSQL</KeyTerm> databases are flexible, and excel at loosely-structured or massive data. (MongoDB, Firestore.)
+- Pick by fit: structured + related → SQL; flexible or huge → NoSQL. Many apps use both.
+
+Since related data is so common, let's look closely at how SQL links things together: **tables, rows, and relationships.**

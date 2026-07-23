@@ -1,0 +1,50 @@
+Two words sound almost identical and get mixed up constantly: **authentication** and **authorization**. They're different questions, and keeping them straight is the foundation of everything security-related.
+
+<Analogy
+  real="At an exclusive event, security first checks your ID at the door (are you really you?). Then, inside, a VIP wristband decides which rooms you can enter (what are you allowed to do?)."
+  tech="Authentication checks who you are. Authorization checks what you're allowed to do. First one, then the other."
+>
+  You can be let in the door (authenticated) and still be turned away from the VIP room (not authorized). Two separate checks.
+</Analogy>
+
+## Authentication: who are you?
+
+<KeyTerm def="Verifying who a user is — proving identity, usually by logging in.">Authentication</KeyTerm> (often shortened to **authN**) is the &ldquo;prove it's you&rdquo; step. Logging in with a password, a code from your phone, or a fingerprint — all authentication. It answers one question: *is this really who they claim to be?*
+
+## Authorization: what may you do?
+
+<KeyTerm def="Deciding what an authenticated user is allowed to access or do — their permissions.">Authorization</KeyTerm> (**authZ**) happens *after*. Now that the server knows who you are, it decides what you're permitted to touch. A regular user can edit their own profile; only an admin can delete someone else's account. Same login system, different permissions.
+
+<Callout variant="info" title="The order is always the same">
+  Authenticate first (who are you?), then authorize (what can you do?). A ticket-holder is authenticated to enter the venue but not authorized to walk on stage.
+</Callout>
+
+<Quiz
+  id="security/authn-vs-authz#q1"
+  question="A logged-in user tries to open the admin dashboard and gets 'access denied.' Which check stopped them?"
+  options={[
+    { text: "Authorization — they're authenticated, but not permitted to access admin features", correct: true },
+    { text: "Authentication — the system doesn't know who they are" },
+    { text: "Neither; admin pages are just slow" },
+  ]}
+  explanation="They logged in fine (authenticated), but they lack the permission for admin features — that's an authorization check."
+/>
+
+<Quiz
+  id="security/authn-vs-authz#q2"
+  question="Which of these is authentication (not authorization)?"
+  options={[
+    { text: "Entering your password and a code from your phone to log in", correct: true },
+    { text: "Being allowed to delete other users because you're an admin" },
+    { text: "Being blocked from an editor's tools as a read-only member" },
+  ]}
+  explanation="Proving who you are (password + phone code) is authentication. Deciding what you can do once you're in is authorization."
+/>
+
+## Recap
+
+- <KeyTerm def="Verifying who a user is.">Authentication</KeyTerm> (authN) = *who are you?* — proving identity.
+- <KeyTerm def="Deciding what a user may do.">Authorization</KeyTerm> (authZ) = *what may you do?* — permissions.
+- Always in that order: authenticate, then authorize.
+
+Now let's open up that first step and see how logging in actually works under the hood.

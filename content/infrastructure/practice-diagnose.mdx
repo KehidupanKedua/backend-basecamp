@@ -1,0 +1,50 @@
+You're on call. Reports are coming in. Your job isn't to *fix* everything — it's to know *where to look first*. That single skill saves enormous amounts of time.
+
+## Challenge: match the symptom to the layer
+
+Sort each symptom by where you'd start investigating.
+
+<CategorizeChallenge
+  id="infrastructure/practice-diagnose#sort"
+  prompt="Where would you look first for each symptom?"
+  buckets={["Frontend", "Backend / Database", "Network / Hosting"]}
+  items={[
+    { text: "The page loads but all the styling is missing", bucket: "Frontend" },
+    { text: "Clicking Save returns a 500 error from the server", bucket: "Backend / Database" },
+    { text: "The domain won't resolve — the site is completely unreachable", bucket: "Network / Hosting" },
+    { text: "A button does nothing; the browser console shows a JavaScript error", bucket: "Frontend" },
+    { text: "Reports are painfully slow because a database query isn't indexed", bucket: "Backend / Database" }
+  ]}
+/>
+
+Notice the tell-tales: a `500` points at the server; a browser console error points at the frontend; &ldquo;won't resolve at all&rdquo; points at DNS/hosting. You've met every one of these clues earlier in the course.
+
+## On-call judgment
+
+<Quiz
+  id="infrastructure/practice-diagnose#q1"
+  question="The app is fine normally but grinds to a halt every day at peak traffic. What's the most likely fix area?"
+  options={[
+    { text: "Scaling and performance — add caching, scale out, or put a load balancer in front", correct: true },
+    { text: "The button colors" },
+    { text: "The company logo" },
+  ]}
+  explanation="'Only slow under load' is a scaling story: caching to skip repeated work, scaling out across servers, and a load balancer to spread the traffic."
+/>
+
+<Quiz
+  id="infrastructure/practice-diagnose#q2"
+  question="Users suddenly see a spike in 500 errors. What's the fastest way to understand what's happening?"
+  options={[
+    { text: "Check the logs and monitoring — they record and flag what the server was doing", correct: true },
+    { text: "Redesign the homepage" },
+    { text: "Ask users to guess the cause" },
+  ]}
+  explanation="A 500 is a server-side error. Logs replay what happened and monitoring flags the spike — together they're how you find the cause quickly."
+/>
+
+<Callout variant="success" title="Level 6 complete">
+  You can now reason about an app in the wild: where it runs (cloud, containers, serverless), how it ships (CI/CD pipelines), how it stays fast under load (scaling, caching, CDNs), and how problems get found (logs and monitoring). That's the whole operational picture.
+</Callout>
+
+You've reached the final ascent. In **Level 7**, we tie every layer together — tracing one real feature through the entire system, reading architecture diagrams, and learning to talk shop with engineers.

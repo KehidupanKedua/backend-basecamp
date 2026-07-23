@@ -1,0 +1,57 @@
+The real magic of a relational database is in the word *relational* — the way separate tables link together. Let's build that up from the pieces.
+
+## Tables, rows, and columns
+
+If you can picture a spreadsheet, you already understand the vocabulary:
+
+- A <KeyTerm def="A collection of records of the same type, like a spreadsheet — e.g. all coaches.">table</KeyTerm> is one spreadsheet — say, all your coaches.
+- A <KeyTerm def="A single record in a table — one row of the spreadsheet, e.g. one coach.">row</KeyTerm> is one record — a single coach.
+- A <KeyTerm def="A single field that every record has — one column of the spreadsheet, e.g. 'sport'.">column</KeyTerm> is one field that every record shares — like `name` or `sport`.
+
+## Every row needs a name tag: the primary key
+
+To refer to one specific row without confusion, each gets a unique id called a <KeyTerm def="A unique identifier for each row in a table, so it can be referenced without ambiguity.">primary key</KeyTerm> — usually just `id`. Two coaches might both be named &ldquo;Alex,&rdquo; but their ids are different, so there's never any doubt which one you mean. Think of it as a membership number.
+
+## Linking tables: the foreign key
+
+Here's the clever part. A booking needs to know *which coach* it's for. You could copy the whole coach into every booking — but then updating a coach's name means fixing it in a hundred places. Instead, the booking just stores the coach's id. That reference is a <KeyTerm def="A field in one table that stores the primary key of a row in another table, creating a link between them.">foreign key</KeyTerm>.
+
+Explore it below — click the linked field to see what it points to:
+
+<RelationshipExplorer />
+
+Now a booking &ldquo;knows&rdquo; its coach by pointing to `coaches.id`. Store each coach **once**, link to it many times. Change the coach's name in one place and every booking is instantly correct.
+
+<Callout variant="tip" title="Why 'store once, link many' matters">
+  This is the core habit of relational databases: don't duplicate data, *reference* it. It keeps everything consistent — there's a single source of truth for each fact.
+</Callout>
+
+<Quiz
+  id="databases/tables-and-relationships#q1"
+  question="A 'bookings' table has a coachId field pointing to the 'coaches' table. What is coachId?"
+  options={[
+    { text: "A foreign key — it links each booking to a coach", correct: true },
+    { text: "A primary key — it uniquely identifies the booking" },
+    { text: "Just a coincidence; the tables aren't related" },
+  ]}
+  explanation="coachId stores the id of a coach, creating a link between the two tables — that's a foreign key. The booking's own primary key would be its own id."
+/>
+
+<Quiz
+  id="databases/tables-and-relationships#q2"
+  question="Why store a coach once and link to them, instead of copying coach details into every booking?"
+  options={[
+    { text: "So there's a single source of truth — update the coach in one place and every booking stays correct", correct: true },
+    { text: "To use up more storage space on purpose" },
+    { text: "Because bookings aren't allowed to have coaches" },
+  ]}
+  explanation="Referencing instead of duplicating keeps data consistent: one place to update, no risk of some copies going stale."
+/>
+
+## Recap
+
+- A <KeyTerm def="A collection of records of one type.">table</KeyTerm> holds <KeyTerm def="A single record.">rows</KeyTerm> (records) with shared <KeyTerm def="A field every record has.">columns</KeyTerm> (fields).
+- A <KeyTerm def="A unique id for each row.">primary key</KeyTerm> uniquely names each row.
+- A <KeyTerm def="A reference to another table's primary key.">foreign key</KeyTerm> links tables — store once, reference many times.
+
+You've got the structure. Now, how do you actually *ask* a database for what you want? That's a **query**.

@@ -1,0 +1,67 @@
+You've written a change. It works on your laptop. How does it become the version millions of people use? That journey is **deployment**, and it usually runs on an automated assembly line.
+
+<Analogy
+  real="A dish perfected in a test kitchen has to make it onto the restaurant's actual menu — plated consistently for every guest, every night."
+  tech="Code that works on your machine has to be released to the live servers — reliably, the same way every time."
+>
+  Deploying is the move from &ldquo;works for me&rdquo; to &ldquo;live for everyone.&rdquo;
+</Analogy>
+
+## What "deploy" means
+
+To <KeyTerm def="Releasing a new version of your code so it runs live for real users.">deploy</KeyTerm> is simply to push a new version out to where it runs for real users. The scary part isn't the idea — it's doing it *safely*, without breaking things for people mid-visit. That's what pipelines are for.
+
+## CI/CD: the assembly line
+
+Modern teams automate deployment with a <KeyTerm def="Continuous Integration / Continuous Delivery — an automated pipeline that builds, tests, and ships code changes.">CI/CD</KeyTerm> pipeline — an assembly line with quality checks built in. Watch a change travel down it:
+
+<RequestLifecycle
+  title="A change shipping through the pipeline"
+  stages={[
+    { label: "Code", detail: "A developer writes a change and pushes it to the shared code repository." },
+    { label: "Build", detail: "The pipeline assembles the app — compiling and bundling everything it needs to run." },
+    { label: "Test", detail: "Automated checks run to catch bugs before any user could ever see them." },
+    { label: "Deploy", detail: "If every check passes, the new version is released to the servers." },
+    { label: "Live", detail: "Users are now served the updated app — ideally with zero downtime." }
+  ]}
+/>
+
+The magic is the **Test** gate: if the automated checks fail, the change never reaches users. The assembly line refuses to ship a faulty product. This is how teams deploy many times a day without constant fires.
+
+<Callout variant="tip" title="You've seen this in action here">
+  Every time this course rebuilt, its own pipeline ran the same idea: compile, run type checks, and only publish if everything passed. A failed check blocks the deploy — exactly as intended.
+</Callout>
+
+## Environments, one more time
+
+Remember dev → staging → production? Deployment usually flows through them: a change is proven in staging (the dress rehearsal) before it's promoted to production (opening night). Same pipeline, increasing levels of &ldquo;this is real.&rdquo;
+
+<Quiz
+  id="infrastructure/deployment-and-pipelines#q1"
+  question="In a CI/CD pipeline, what happens if the automated tests fail?"
+  options={[
+    { text: "The change is stopped and never deployed to users", correct: true },
+    { text: "It deploys anyway and users find the bugs" },
+    { text: "The tests are deleted so the deploy can proceed" },
+  ]}
+  explanation="The test stage is a gate. If checks fail, the assembly line halts and the broken change doesn't reach production — that's the whole point."
+/>
+
+<Quiz
+  id="infrastructure/deployment-and-pipelines#q2"
+  question="What does it mean to 'deploy' a change?"
+  options={[
+    { text: "Release a new version of the code so it runs live for real users", correct: true },
+    { text: "Write the code on your own laptop" },
+    { text: "Delete the old database" },
+  ]}
+  explanation="Deploying is pushing a new version out to the live environment. Writing it locally is just the first step; deployment is what makes it real for users."
+/>
+
+## Recap
+
+- To <KeyTerm def="Release code live for users.">deploy</KeyTerm> is to move code from &ldquo;works for me&rdquo; to &ldquo;live for everyone.&rdquo;
+- <KeyTerm def="An automated build-test-ship pipeline.">CI/CD</KeyTerm> is an assembly line: build → test → deploy, with a test gate that blocks broken changes.
+- Changes flow through environments — staging before production.
+
+Now your app is live. What happens when lots of people show up at once? That's scaling.

@@ -1,0 +1,61 @@
+Every real app breaks sometimes. What separates a calm team from a panicking one isn't avoiding all failure — it's being able to *see* what happened and get alerted fast. Two tools make that possible.
+
+## Logs: the flight recorder
+
+When something goes wrong, you need a record of what the app was doing. That's a <KeyTerm def="A timestamped record of events an app writes as it runs, used to understand what happened — especially when something breaks.">log</KeyTerm>.
+
+<Analogy
+  real="A plane's black box records everything during a flight. After an incident, investigators replay it to see exactly what happened and when."
+  tech="Logs are your app's black box: a running diary of events and errors, so you can replay what led to a problem."
+>
+  &ldquo;Check the logs&rdquo; is the first move when anything breaks — they tell the story of what the server actually did.
+</Analogy>
+
+## Monitoring & alerts: smoke detectors
+
+You can't stare at logs all day. <KeyTerm def="Automatically watching an app's health and behaviour, and alerting the team when something goes wrong.">Monitoring</KeyTerm> watches for you and raises an alarm the moment something's off.
+
+<Analogy
+  real="You don't sit up all night sniffing for smoke — you install detectors that scream the instant there's a problem, even at 3am."
+  tech="Monitoring automatically tracks error rates, speed, and uptime, and alerts the team the moment something crosses the line."
+>
+  The goal is to hear about a problem from your monitoring, not from angry users.
+</Analogy>
+
+## Uptime, downtime, and the dreaded 500
+
+You'll hear a service's reliability described as its <KeyTerm def="The percentage of time a service is up and working, e.g. 99.9%.">uptime</KeyTerm> — the share of time it's working. When the server itself fails, users get that `500 Internal Server Error` from Level 2: the server tripped over its own code. A spike in 500s is exactly the kind of thing monitoring is built to catch.
+
+<Callout variant="tip" title="The two phrases to recognise">
+  When engineers say &ldquo;let's check the <strong>logs</strong>&rdquo; they mean replay the record of what happened. When they mention <strong>monitoring</strong> or an <strong>alert</strong>, they mean the automated watch that flagged it. Together, that's how problems get found and fixed fast.
+</Callout>
+
+<Quiz
+  id="infrastructure/when-things-break#q1"
+  question="A feature broke ten minutes ago. What's the first thing a team usually reaches for to understand why?"
+  options={[
+    { text: "The logs — the recorded history of what the app was doing", correct: true },
+    { text: "A brand-new redesign of the homepage" },
+    { text: "Deleting the database to start fresh" },
+  ]}
+  explanation="Logs are the black box: they record what happened leading up to the failure, so they're the natural first place to look."
+/>
+
+<Quiz
+  id="infrastructure/when-things-break#q2"
+  question="What's the point of monitoring and alerts?"
+  options={[
+    { text: "To automatically detect problems and notify the team fast — ideally before users complain", correct: true },
+    { text: "To make the app look busier" },
+    { text: "To store user passwords" },
+  ]}
+  explanation="Monitoring is the smoke detector: it watches health continuously and raises an alarm the moment something's wrong, so the team hears it first."
+/>
+
+## Recap
+
+- <KeyTerm def="A recorded history of app events.">Logs</KeyTerm> are the flight recorder — replay them to see what happened.
+- <KeyTerm def="Automated health-watching and alerting.">Monitoring</KeyTerm> is the smoke detector — it flags problems fast.
+- <KeyTerm def="Percentage of time a service is working.">Uptime</KeyTerm> measures reliability; a spike in 500s is what you're watching for.
+
+Time to play on-call engineer and diagnose some breakages.

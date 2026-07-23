@@ -1,0 +1,71 @@
+Let's put Level 2 to work. You'll match requests to their outcomes, then read a real API response the way a developer would.
+
+## Match the request to the method
+
+<Quiz
+  id="web-language/practice-read-the-response#q1"
+  question="A user cancels their booking. Which method and rough status code fits a successful cancel?"
+  options={[
+    { text: "DELETE, returning a 2xx success code", correct: true },
+    { text: "GET, returning a 404" },
+    { text: "POST, returning a 500" }
+  ]}
+  explanation="Cancelling removes something → DELETE. If it works, you get a 2xx (like 200). A 500 would mean the server itself crashed."
+/>
+
+## Read a real response
+
+Here's what a client might get back after asking for a coach's upcoming bookings. Expand it and take a look:
+
+<JsonViewer
+  title="GET /coaches/1/bookings  →  200 OK"
+  data={{
+    coach: "Maya",
+    sport: "Tennis",
+    bookings: [
+      { id: 812, client: "Sam", time: "Tue 3:00pm", status: "confirmed" },
+      { id: 813, client: "Priya", time: "Wed 9:00am", status: "pending" }
+    ]
+  }}
+/>
+
+<Quiz
+  id="web-language/practice-read-the-response#q2"
+  question="How many bookings are in this response?"
+  options={[
+    { text: "Two — the 'bookings' array holds two items", correct: true },
+    { text: "One — there's a single coach" },
+    { text: "It's impossible to tell from JSON" }
+  ]}
+  explanation="The 'bookings' key holds an array [ ] with two objects inside — so two bookings. Arrays are how JSON lists multiple items."
+/>
+
+<Quiz
+  id="web-language/practice-read-the-response#q3"
+  question="What is the status of Priya's booking (id 813)?"
+  options={[
+    { text: "pending", correct: true },
+    { text: "confirmed" },
+    { text: "cancelled" }
+  ]}
+  explanation="Find the object with id 813, then read across to its 'status' key: pending. Sam's booking (812) is the confirmed one."
+/>
+
+## One more: read the status code
+
+<Quiz
+  id="web-language/practice-read-the-response#q4"
+  question="A request to /coaches/99 comes back 404 Not Found. What most likely happened?"
+  options={[
+    { text: "There's no coach with id 99 — the client asked for something that doesn't exist", correct: true },
+    { text: "The server's code crashed" },
+    { text: "The coach exists but the request succeeded" }
+  ]}
+  explanation="404 is a 4xx (client-side) code: the request was fine, but the thing asked for isn't there. A crash would be a 5xx like 500."
+/>
+
+<Callout variant="success" title="Level 2 complete">
+  You can now read the conversation between a client and a server: the method being used, the status code that came back, and the JSON payload inside. That's a huge chunk of what &ldquo;reading an API&rdquo; actually means.
+</Callout>
+
+Next, in **Level 3**, we follow the data to where it actually lives and persists between visits: **databases**.

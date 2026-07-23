@@ -1,0 +1,64 @@
+Business logic sounds grand, but it's built from just a few humble building blocks. You don't need to write code to recognise them — and once you can, reading a snippet stops feeling like hieroglyphics.
+
+## Variables: labelled boxes
+
+A <KeyTerm def="A named container that holds a value, like slotsLeft = 3.">variable</KeyTerm> is a labelled box that holds a value. Write `slotsLeft = 3` and you've put the number 3 in a box named `slotsLeft`. Later the code can check the box, or change what's inside. That's it — a name for a value.
+
+## Functions: little machines
+
+A <KeyTerm def="A reusable block of logic that takes inputs, does something, and returns an output.">function</KeyTerm> is a reusable machine.
+
+<Analogy
+  real="A coffee machine: put in beans and water (inputs), press go (it does its thing), and out comes coffee (output). Same inputs, same coffee, every time."
+  tech="A function takes inputs, runs its steps, and returns an output. Call it with the same inputs and you get the same result."
+>
+  You don't rebuild the machine each morning — you just use it. Functions let logic be written once and reused everywhere.
+</Analogy>
+
+## Conditionals: forks in the road
+
+A <KeyTerm def="An if/else decision — the code takes one path or another depending on whether something is true.">conditional</KeyTerm> (an `if`/`else`) is a fork in the road. &ldquo;**If** the slot is free, reserve it; **else**, say it's taken.&rdquo; The code checks something true-or-false and picks a path.
+
+Put those three together and you get real logic. Play with the machine below — change the inputs and watch which branch of the `if` runs, and what comes out:
+
+<LogicPlayground />
+
+Adjust `slotsLeft` to 0, and the first guard catches it. Turn `isMember` off with one slot left, and a different branch fires. Same function, different inputs, different result — exactly like the coffee machine.
+
+## Loops: doing it for each
+
+One more you'll see: a <KeyTerm def="Repeating the same steps for each item in a list.">loop</KeyTerm> repeats the same action for every item in a list — &ldquo;for each booking, send a reminder.&rdquo; It's how one short instruction handles a thousand rows without being written a thousand times.
+
+<Callout variant="tip" title="You can now half-read code">
+  Spotting variables (named values), functions (input → output machines), and if/else (decisions) is genuinely most of what reading everyday backend code requires. You don't need to write it to follow it.
+</Callout>
+
+<Quiz
+  id="server-logic/variables-functions-logic#q1"
+  question="In the machine above, what does the 'if' statement do?"
+  options={[
+    { text: "Chooses which path the code takes based on whether a condition is true", correct: true },
+    { text: "Stores a value in a labelled box" },
+    { text: "Repeats an action for every item in a list" },
+  ]}
+  explanation="An if/else is a fork in the road — it checks a true/false condition and runs one branch or another. Storing values is a variable; repeating is a loop."
+/>
+
+<Quiz
+  id="server-logic/variables-functions-logic#q2"
+  question="Why are functions useful?"
+  options={[
+    { text: "They package logic so it can be reused with different inputs, instead of rewritten each time", correct: true },
+    { text: "They make the server run without electricity" },
+    { text: "They permanently store data on disk" },
+  ]}
+  explanation="A function is a reusable machine: write the logic once, then call it with different inputs wherever you need it. Storing data is the database's job."
+/>
+
+## Recap
+
+- A <KeyTerm def="A named container for a value.">variable</KeyTerm> is a labelled box holding a value.
+- A <KeyTerm def="A reusable input → output machine.">function</KeyTerm> takes inputs and returns an output — reusable logic.
+- A <KeyTerm def="An if/else decision.">conditional</KeyTerm> picks a path; a <KeyTerm def="Repeating for each item.">loop</KeyTerm> repeats for each item.
+
+The server also needs settings and secrets to do its work — and where those live matters a lot. Next: **environments and secrets.**

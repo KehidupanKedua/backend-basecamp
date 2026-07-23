@@ -1,0 +1,67 @@
+Your backend has to run on a physical computer *somewhere*. That somewhere used to mean a machine humming in a company's closet. Today it almost always means &ldquo;the cloud&rdquo; — and a few words describe the different ways to rent space there.
+
+## The cloud is just someone else's computer
+
+<Analogy
+  real="Instead of buying and maintaining your own car, you rent one when you need it. No garage, no repairs, no big upfront cost — you pay for what you use."
+  tech="Instead of buying and running your own servers, you rent computing from a cloud provider. They handle the hardware; you just run your app."
+>
+  &ldquo;The cloud&rdquo; sounds abstract, but it's literally rows of real computers in a data centre that you rent by the hour.
+</Analogy>
+
+The <KeyTerm def="Renting computing power and storage from a provider's data centres instead of owning the hardware.">cloud</KeyTerm> means you don't own the machines — providers like AWS, Google Cloud, or Vercel do, and you rent exactly what you need.
+
+## Servers, VMs, and containers
+
+You'll hear three words for &ldquo;where the app runs,&rdquo; and an apartment analogy sorts them out:
+
+- A <KeyTerm def="A whole physical computer dedicated to running your app.">server</KeyTerm> is a **whole house** — an entire physical machine, all yours.
+- A <KeyTerm def="A virtual machine — a software-simulated computer that shares one physical machine with others.">virtual machine</KeyTerm> (VM) is an **apartment** — one physical building sliced into separate units, each acting like its own place.
+- A <KeyTerm def="A lightweight, standardised package holding an app and everything it needs to run, so it behaves the same anywhere.">container</KeyTerm> is a **standardised shipping box** — it holds your app plus everything it needs, so it runs identically on any machine that accepts boxes.
+
+Containers are popular because they solve the eternal &ldquo;but it worked on my computer&rdquo; problem: pack the app in a box, and it behaves the same everywhere.
+
+## Serverless: rent the kitchen by the dish
+
+<Analogy
+  real="Rather than owning a restaurant, you rent a food-truck kitchen only for the minutes you're cooking — and pay nothing when idle."
+  tech="Serverless runs your code only when a request comes in, and you pay only for that run. No always-on server to manage."
+>
+  There are still servers, of course — you just don't manage them. They spin up for your code and vanish when it's done.
+</Analogy>
+
+<KeyTerm def="A model where your code runs on demand per request and you don't manage any always-on server. You pay only for what runs.">Serverless</KeyTerm> is great for apps with uneven traffic — you're not paying for an idle machine at 3am.
+
+<Callout variant="info" title="Why this app is a good example">
+  Backend Basecamp itself is deployed this way. It's a static site on Vercel — there's barely any &ldquo;server&rdquo; at all. We'll come back to *why* that's a smart choice in the final level.
+</Callout>
+
+<Quiz
+  id="infrastructure/where-code-runs#q1"
+  question="A teammate says 'it worked on my machine but broke on the server.' Which tool most directly targets that problem?"
+  options={[
+    { text: "Containers — they package the app with everything it needs, so it runs the same everywhere", correct: true },
+    { text: "A bigger monitor" },
+    { text: "Turning the server off and on" },
+  ]}
+  explanation="A container is a standardised box holding the app plus its dependencies, so the environment is identical everywhere — killing the 'works on my machine' problem."
+/>
+
+<Quiz
+  id="infrastructure/where-code-runs#q2"
+  question="What best describes 'serverless'?"
+  options={[
+    { text: "Your code runs on demand per request, with no always-on server for you to manage", correct: true },
+    { text: "An app that literally uses no computers at all" },
+    { text: "A server you keep in your own office" },
+  ]}
+  explanation="Serverless still uses servers — you just don't manage them. Code runs when requests arrive and you pay only for those runs, like renting a kitchen by the dish."
+/>
+
+## Recap
+
+- The <KeyTerm def="Rented computing in a provider's data centres.">cloud</KeyTerm> is rented computers — you don't own the hardware.
+- <KeyTerm def="A whole physical machine.">Server</KeyTerm> (house), <KeyTerm def="A simulated computer sharing a machine.">VM</KeyTerm> (apartment), <KeyTerm def="A portable box of app + dependencies.">container</KeyTerm> (shipping box) describe *where* code runs.
+- <KeyTerm def="Code that runs on demand, no server to manage.">Serverless</KeyTerm> runs code on demand and bills only for what runs.
+
+Once you have somewhere to run it, how does your code actually *get* there? That's deployment.

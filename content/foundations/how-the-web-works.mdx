@@ -1,0 +1,67 @@
+You now know that a client asks and a server answers. But here's a puzzle: there are *billions* of computers on the internet. When your browser wants to reach one particular server, how does it find the right one — instantly?
+
+The answer involves two ideas working together: **addresses** and a **lookup system** that translates friendly names into those addresses.
+
+<Analogy
+  real="Your phone stores 'Mom' in Contacts. You tap the name; your phone quietly looks up the actual number and dials it. You never memorise the digits."
+  tech="You type a friendly domain like example.com; the web looks up its real numeric address and connects. You never memorise the number."
+>
+  Domain names exist for humans. The numbers underneath exist for computers. A lookup system bridges the two.
+</Analogy>
+
+## Every server has an address: its IP
+
+Every computer connected to the internet has an <KeyTerm def="A unique numeric address for a device on the internet, like 172.217.16.14. It tells data where to go.">IP address</KeyTerm> — a string of numbers like `172.217.16.14`. It works exactly like a street address: it's how data knows where to be delivered.
+
+The problem? Numbers are miserable to remember and they can change. You'd never want to tell a friend "visit 172.217.16.14 for great recipes."
+
+## Domains are the friendly names
+
+So we layer human-friendly names on top. A <KeyTerm def="The human-friendly name of a website, like google.com, that stands in for a numeric IP address.">domain name</KeyTerm> — `google.com`, `yourshop.com` — is the memorable label. But your browser can't send a request to a *name*; it needs the number. Something has to do the translation.
+
+## DNS: the internet's contacts app
+
+That translator is <KeyTerm def="Domain Name System — the internet's directory that translates domain names into IP addresses.">DNS</KeyTerm>, the Domain Name System. When you type a domain, your browser first asks DNS: *"What's the IP address for this name?"* DNS answers with the number, and only then can the real request go out.
+
+<Callout variant="tip" title="You already trust a system like this every day">
+  You don't dial phone numbers from memory — you tap a name and trust Contacts to have the right number. DNS is that Contacts app, for the entire internet.
+</Callout>
+
+## Watch a click travel
+
+Put it all together and a single click becomes a short, well-choreographed journey. Press play:
+
+<RequestLifecycle />
+
+Notice how much happens in the fraction of a second between your click and the page appearing — a lookup, a trip to a server, a database read, and the whole response travelling back.
+
+<Quiz
+  id="foundations/how-the-web-works#q1"
+  question="What is the job of DNS?"
+  options={[
+    { text: "Translate a domain name into the IP address behind it", correct: true },
+    { text: "Store all the website's data and images" },
+    { text: "Make the website load faster by compressing it" },
+  ]}
+  explanation="DNS is the directory that turns a friendly name (example.com) into the numeric IP address your browser actually connects to."
+/>
+
+<Quiz
+  id="foundations/how-the-web-works#q2"
+  question="Which of these is an IP address?"
+  options={[
+    { text: "203.0.113.42", correct: true },
+    { text: "www.example.com" },
+    { text: "Backend Basecamp" },
+  ]}
+  explanation="An IP address is numeric, like 203.0.113.42. A domain name (example.com) is the friendly label that DNS translates into that number."
+/>
+
+## Recap
+
+- Every server has a numeric <KeyTerm def="A unique numeric address for a device on the internet.">IP address</KeyTerm> — like a street address for data.
+- <KeyTerm def="The human-friendly name of a website.">Domain names</KeyTerm> are the memorable labels humans use instead.
+- <KeyTerm def="The internet's directory, translating domain names into IP addresses.">DNS</KeyTerm> translates a domain into its IP so the request can be delivered.
+- One click triggers a whole journey: **DNS lookup → request → server → database → response → render.**
+
+One more foundation to go: let's name the whole toolkit an app is built from — **the stack** — and see exactly where your Webflow skills fit.

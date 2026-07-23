@@ -1,0 +1,68 @@
+When you log in and then click around a site without re-entering your password on every page, a few clever tricks are working behind the scenes. None of them are magic — let's demystify all three.
+
+## Passwords are never stored as passwords
+
+Here's the first surprise: a well-built app doesn't actually store your password. If it did, anyone who stole the database would have every password. Instead it stores a **hash**.
+
+<Analogy
+  real="A blender turns fruit into a smoothie. You can't un-blend a smoothie back into the original fruit — it only goes one way."
+  tech="Hashing scrambles a password into a fixed jumble that can't be reversed. The server stores the jumble, never the password."
+>
+  When you log in, the server blends your attempt the same way and checks if the two smoothies match — without ever knowing the original.
+</Analogy>
+
+<KeyTerm def="Turning a password into an irreversible scrambled value. The stored hash can't be turned back into the password.">Hashing</KeyTerm> is one-way. That's why a real service can never email you your old password — it genuinely doesn't have it, only the hash.
+
+## Staying logged in: sessions & tokens
+
+Since HTTP is stateless (each request stands alone), the server needs a way to recognise you *after* login. Two common approaches:
+
+- A <KeyTerm def="A record that you're logged in, kept by the server; the browser holds a matching id in a cookie and sends it with each request.">session</KeyTerm>, remembered via a <KeyTerm def="A small piece of data the browser stores and sends back to the server with each request.">cookie</KeyTerm>.
+
+<Analogy
+  real="A coat check gives you a numbered ticket. You don't carry your coat around — you flash the ticket and they retrieve it."
+  tech="After login, the server stores a session and hands your browser a matching ticket (a cookie). Each request shows the ticket, and the server knows it's you."
+/>
+
+- Or a <KeyTerm def="A signed piece of data the client carries that proves who they are, sent with each request. JWT is a common format.">token</KeyTerm> (you may hear &ldquo;JWT&rdquo;).
+
+<Analogy
+  real="A festival wristband: once it's on, you flash it at every stage and get waved through. You carry the proof yourself."
+  tech="A token is proof-of-login the client carries and includes with each request. The server checks the token instead of looking you up each time."
+/>
+
+Either way, the point is the same: log in **once**, then quietly prove it's still you on every request after.
+
+<Callout variant="warning" title="Why this matters for you">
+  If a tool or developer ever proposes storing passwords in plain text, that's a serious red flag. Passwords should always be hashed — no exceptions.
+</Callout>
+
+<Quiz
+  id="security/how-login-works#q1"
+  question="Why do well-built apps store a hash of your password instead of the password itself?"
+  options={[
+    { text: "Hashing is one-way, so even a stolen database doesn't reveal the real passwords", correct: true },
+    { text: "Hashes take up less space than words" },
+    { text: "So the app can email your password back to you" },
+  ]}
+  explanation="A hash can't be reversed, so a leaked database of hashes doesn't hand attackers the actual passwords. (And it's exactly why a real service can't email your password back.)"
+/>
+
+<Quiz
+  id="security/how-login-works#q2"
+  question="After you log in, how does the server recognise you on the next request?"
+  options={[
+    { text: "Your browser sends a session cookie or token that proves you're already logged in", correct: true },
+    { text: "You silently re-type your password on every click" },
+    { text: "The server memorises your face" },
+  ]}
+  explanation="Because HTTP is stateless, the browser attaches a cookie (a coat-check ticket) or a token (a festival wristband) to each request, so the server knows it's still you."
+/>
+
+## Recap
+
+- Passwords are stored as an irreversible <KeyTerm def="A one-way scramble of a password.">hash</KeyTerm>, never in plain text.
+- After login, a <KeyTerm def="A server-side login record, matched by a cookie.">session/cookie</KeyTerm> (a coat-check ticket) or a <KeyTerm def="Proof-of-login the client carries.">token</KeyTerm> (a festival wristband) keeps you recognised.
+- Log in once; prove it's still you on each request after.
+
+Logging in is one piece of safety. Next, the broader habits that keep an app's data secure.

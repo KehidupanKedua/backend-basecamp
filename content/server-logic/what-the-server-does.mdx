@@ -1,0 +1,69 @@
+A request arrives; a response goes out; data gets stored. But what happens in the *middle* — the actual thinking? That's the server's **logic**, and it's where an app earns its keep.
+
+<Analogy
+  real="A kitchen doesn't just hand over raw ingredients. It follows a recipe: check the order makes sense, prepare each step in the right order, and only then plate the dish."
+  tech="A server doesn't just echo requests. It runs business logic: check the request is valid, do each step in order, and only then send a result."
+>
+  The recipe — the rules for turning a request into the right outcome — is the real product. Everything else is plumbing.
+</Analogy>
+
+## Business logic: the rules of your app
+
+<KeyTerm def="The rules and decisions specific to an app — what's allowed, what happens when, and in what order.">Business logic</KeyTerm> is the part that's unique to *your* app. &ldquo;A booking can't be made in the past.&rdquo; &ldquo;Members get 10% off.&rdquo; &ldquo;You can't book a slot someone already took.&rdquo; None of that is about HTTP or databases — it's the actual rules of the game, and it lives on the server where users can't tamper with it.
+
+## Validation: the bouncer at the door
+
+Before acting on any request, a good server *checks it* — because input from the outside world can't be trusted.
+
+<Analogy
+  real="A bouncer checks IDs at the door before anyone comes in. No valid ID, no entry — the checking happens before, not after."
+  tech="Validation checks incoming data before the server acts on it. Missing a date? Not logged in? Slot already taken? Reject it early."
+/>
+
+<KeyTerm def="Checking that incoming data is present, well-formed, and allowed before acting on it.">Validation</KeyTerm> is the bouncer. It's the difference between an app that quietly corrupts its data and one that stays trustworthy.
+
+## Watch a request get handled
+
+Here's the recipe a booking request actually follows on the server:
+
+1. **Receive** the request (someone wants to book Maya at 3pm).
+2. **Validate** it — is a coach and a time provided? Is the user logged in?
+3. **Check the rules** — is that slot still free in the database?
+4. **Do the work** — reserve the slot, save the booking, maybe charge a card.
+5. **Respond** — send back a confirmation (or a clear error).
+
+Every step can say &ldquo;no&rdquo; and stop the process early. That ordered, guarded flow *is* the backend doing its job.
+
+<Callout variant="warning" title="Never trust the frontend to enforce rules">
+  A frontend can hide a button, but a determined user can still send the request directly. That's why the *real* checks live on the server. If it matters, the backend must enforce it — not just the UI.
+</Callout>
+
+<Quiz
+  id="server-logic/what-the-server-does#q1"
+  question="Why should the rule 'you can't book a slot that's already taken' be enforced on the server, not just in the frontend?"
+  options={[
+    { text: "A user can send a request directly, bypassing the frontend — only the server can truly enforce the rule", correct: true },
+    { text: "Frontends are physically incapable of showing errors" },
+    { text: "It doesn't matter where it's enforced" },
+  ]}
+  explanation="The frontend is just a convenience; requests can be sent without it. Rules that must hold have to be enforced by the backend, where users can't reach."
+/>
+
+<Quiz
+  id="server-logic/what-the-server-does#q2"
+  question="In the booking flow, what is 'validation'?"
+  options={[
+    { text: "Checking the incoming request is complete and allowed before acting on it", correct: true },
+    { text: "Making the confirmation email look pretty" },
+    { text: "Storing the booking in memory instead of the database" },
+  ]}
+  explanation="Validation is the bouncer step: verify the request has what it needs and is permitted, before the server does any real work."
+/>
+
+## Recap
+
+- <KeyTerm def="An app's unique rules and decisions.">Business logic</KeyTerm> is the set of rules that make your app *your* app — enforced on the server.
+- <KeyTerm def="Checking incoming data before acting on it.">Validation</KeyTerm> is the bouncer: check before you act, and never trust outside input.
+- A request is handled as an ordered, guarded recipe: receive → validate → check rules → do the work → respond.
+
+That logic is built from a few simple building blocks. Let's meet them — gently — next.

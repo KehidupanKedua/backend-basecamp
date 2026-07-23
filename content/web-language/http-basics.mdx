@@ -1,0 +1,70 @@
+Clients and servers come from different worlds — different devices, languages, and locations. For them to understand each other, they need a shared, agreed-upon format for every message. That format is **HTTP**.
+
+<Analogy
+  real="The postal system. To send mail anywhere in the world, everyone agrees on a format: an envelope with an address, a stamp, and a letter inside. You don't need to know the postal worker to be understood."
+  tech="HTTP is that agreed format for the web. Every request and response follows the same structure, so any client and any server can understand each other."
+>
+  HTTP doesn't move the data itself — it's the shared *format* everyone follows so the data arrives in a way both sides understand.
+</Analogy>
+
+## What HTTP is
+
+<KeyTerm def="HyperText Transfer Protocol — the standard format for requests and responses on the web.">HTTP</KeyTerm> stands for HyperText Transfer Protocol. &ldquo;Protocol&rdquo; just means *an agreed set of rules* — like the etiquette of sending mail. Every time your browser talks to a server, both sides follow HTTP so the message is understood.
+
+(You've seen its secure version at the start of every web address: `https://`. The **S** means the envelope is sealed and encrypted — more on that in the security level.)
+
+## Anatomy of a request
+
+An HTTP <KeyTerm def="A message from a client to a server, asking for data or an action.">request</KeyTerm> is like a piece of mail with a few standard parts:
+
+- **Method** — what you want to *do* (get something, create something). More on this next lesson.
+- **Path** — *which* thing you want, e.g. `/coaches/1`.
+- **Headers** — the info on the envelope: who's sending, what format they expect, credentials.
+- **Body** *(optional)* — the contents of the letter, used when you're *sending* data (like a sign-up form).
+
+## Anatomy of a response
+
+The server replies with an HTTP <KeyTerm def="A server's reply to a request — a status code, headers, and usually a body of data.">response</KeyTerm>, which mirrors that structure:
+
+- **Status code** — did it work? (a number like 200 or 404 — next lesson).
+- **Headers** — metadata about the reply.
+- **Body** — the actual data or page you asked for.
+
+<Callout variant="tip" title="Envelope vs letter">
+  <KeyTerm def="Metadata attached to a request or response — the info 'on the envelope.'">Headers</KeyTerm> are the writing on the envelope (who, what format, credentials). The <KeyTerm def="The main content of a request or response — the data itself.">body</KeyTerm> is the letter inside (the actual data). Not every message needs a body — a simple &ldquo;give me this page&rdquo; request is all envelope.
+</Callout>
+
+## Each request stands alone
+
+One quirk worth knowing: HTTP is **stateless**. Each request is a fresh piece of mail — the server doesn't automatically remember your last one. That's why apps attach something identifying (like a token or cookie) to each request, so the server knows it's still you. We'll unpack exactly how in the security level.
+
+<Quiz
+  id="web-language/http-basics#q1"
+  question="In the envelope analogy, what are HTTP headers?"
+  options={[
+    { text: "The information written on the envelope — sender, format, credentials", correct: true },
+    { text: "The letter inside — the actual data being sent" },
+    { text: "The mail truck that carries everything" },
+  ]}
+  explanation="Headers are the metadata 'on the envelope.' The body is the letter inside. A request can have headers with no body at all."
+/>
+
+<Quiz
+  id="web-language/http-basics#q2"
+  question="What does it mean that HTTP is 'stateless'?"
+  options={[
+    { text: "Each request is independent — the server doesn't automatically remember previous ones", correct: true },
+    { text: "The website has no visual styling" },
+    { text: "The server is turned off between requests" },
+  ]}
+  explanation="Stateless means every request stands alone. To be recognised across requests, a client attaches something identifying (a token or cookie) each time."
+/>
+
+## Recap
+
+- <KeyTerm def="The standard format for web requests and responses.">HTTP</KeyTerm> is the agreed format that lets any client and server understand each other.
+- A **request** has a method, a path, headers, and an optional body.
+- A **response** has a status code, headers, and a body.
+- HTTP is **stateless** — each request stands on its own.
+
+Next, the two most useful parts of that format: the **method** (what you're asking for) and the **status code** (how it went).

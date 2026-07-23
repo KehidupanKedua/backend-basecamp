@@ -1,0 +1,69 @@
+When a server sends data back, it needs a format that both computers *and* humans can read without confusion. On the web, that format is almost always **JSON**.
+
+<Analogy
+  real="A pre-printed form. Each line has a printed label — Name, Date, Address — and a blank you fill in. Anyone can read it because the labels tell you what each value means."
+  tech="JSON pairs labels (keys) with values. 'name' points to 'Maya', 'sport' points to 'Tennis'. The labels make the data self-explanatory."
+>
+  You don't need instructions to read a filled-in form — the labels do that job. JSON works the same way.
+</Analogy>
+
+## Keys and values
+
+<KeyTerm def="JavaScript Object Notation — a lightweight text format for structured data, built from key/value pairs.">JSON</KeyTerm> (JavaScript Object Notation) is built from **key/value pairs**. The <KeyTerm def="The label in a key/value pair — it names what the value represents.">key</KeyTerm> is the label; the <KeyTerm def="The actual data a key points to — text, a number, true/false, a list, or another object.">value</KeyTerm> is what it holds. Here's a single coach as JSON — click the triangles to expand and collapse:
+
+<JsonViewer
+  title="GET /coaches/1  →  200 OK"
+  data={{
+    id: 1,
+    name: "Maya",
+    sport: "Tennis",
+    ratePerHour: 60,
+    available: true,
+    specialties: ["serve", "footwork", "match strategy"]
+  }}
+/>
+
+Read it like a form: the coach's `name` is &ldquo;Maya,&rdquo; her `ratePerHour` is `60`, she's `available`, and her `specialties` are a list of three things.
+
+## Two shapes: objects and lists
+
+JSON has just two container shapes, and you can spot them by their brackets:
+
+- An **object** — wrapped in `{ }` — is a *single record* with labelled fields (one coach, one booking, one user).
+- An **array** — wrapped in `[ ]` — is a *list* of items (all the coaches, all the bookings).
+
+Values can be text, numbers, `true`/`false`, `null` (empty on purpose), or — importantly — **another object or array**. That nesting is how JSON describes rich things: a booking can contain a coach, who has a list of specialties.
+
+<Callout variant="tip" title="A quick way to read any JSON">
+  Find the outermost bracket. Square brackets <code>[ ]</code> mean &ldquo;this is a list — expect several items.&rdquo; Curly braces <code>{ }</code> mean &ldquo;this is one record — expect labelled fields.&rdquo; From there, just read the labels.
+</Callout>
+
+<Quiz
+  id="web-language/json#q1"
+  question="In the coach data above, what is the value of 'ratePerHour'?"
+  options={[
+    { text: "60", correct: true },
+    { text: "Tennis" },
+    { text: "Maya" }
+  ]}
+  explanation="Read across from the key: ratePerHour points to the number 60. Keys are labels; values are what they hold."
+/>
+
+<Quiz
+  id="web-language/json#q2"
+  question="You receive JSON that starts with a square bracket [ . What should you expect?"
+  options={[
+    { text: "A list of several items", correct: true },
+    { text: "A single record with one set of fields" },
+    { text: "An error message" }
+  ]}
+  explanation="Square brackets [ ] signal an array — a list. Curly braces { } signal a single object. The outermost bracket tells you the overall shape."
+/>
+
+## Recap
+
+- <KeyTerm def="A lightweight text format for structured data.">JSON</KeyTerm> is the standard way data travels on the web — labelled and self-describing, like a filled-in form.
+- It's built from <KeyTerm def="A label paired with a value.">key/value pairs</KeyTerm>: the key names the data, the value holds it.
+- `{ }` is a single **object** (one record); `[ ]` is an **array** (a list). Values can nest.
+
+One last piece of vocabulary for this level: the *style* most APIs follow, so that once you've read one, you can guess the next — **REST**.

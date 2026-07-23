@@ -1,0 +1,49 @@
+Let's design the memory for a small booking app. You've got two tables — **Coaches** and **Bookings** — and a pile of fields. Your job: put each field where it belongs.
+
+The rule of thumb: a field goes in the table describing the thing it's *about*. Facts about the coach go in Coaches; facts about a specific booking go in Bookings.
+
+<CategorizeChallenge
+  id="databases/practice-design-tables#sort"
+  prompt="Sort each field into the table it belongs in."
+  buckets={["Coaches", "Bookings"]}
+  items={[
+    { text: "sport", bucket: "Coaches" },
+    { text: "time of the session", bucket: "Bookings" },
+    { text: "coach's years of experience", bucket: "Coaches" },
+    { text: "the client's name for this session", bucket: "Bookings" },
+    { text: "coachId (which coach the booking is for)", bucket: "Bookings" },
+    { text: "hourly rate", bucket: "Coaches" }
+  ]}
+/>
+
+Notice how `coachId` lives in **Bookings**, not Coaches — it's the field that *links* a booking back to the coach it's for. That's your foreign key in action.
+
+## Lock it in
+
+<Quiz
+  id="databases/practice-design-tables#q1"
+  question="Which field connects the Bookings table to the Coaches table?"
+  options={[
+    { text: "coachId — a foreign key pointing at a coach's id", correct: true },
+    { text: "sport — every booking stores the full sport list" },
+    { text: "time of the session" },
+  ]}
+  explanation="coachId is the foreign key: it stores a coach's id, linking each booking to exactly one coach without duplicating the coach's details."
+/>
+
+<Quiz
+  id="databases/practice-design-tables#q2"
+  question="Why does the coach's hourly rate live in the Coaches table rather than being copied into every booking?"
+  options={[
+    { text: "Store it once as a single source of truth — update it in one place and every booking reflects it", correct: true },
+    { text: "Bookings are not allowed to reference money" },
+    { text: "It makes the database bigger, which is the goal" },
+  ]}
+  explanation="A fact about the coach belongs with the coach. Store it once and link; that way changing the rate is a one-place edit, and nothing goes stale."
+/>
+
+<Callout variant="success" title="Level 3 complete">
+  You can now picture how an app remembers things: tables of rows and columns, primary keys naming each row, foreign keys linking tables, and queries (with indexes) fetching exactly what's needed. That's the shape of most real databases.
+</Callout>
+
+Next, in **Level 4**, we step inside the server itself — the logic and rules that turn a raw request into the right result.

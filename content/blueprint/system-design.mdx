@@ -1,0 +1,62 @@
+Engineers love sketching boxes and arrows on whiteboards. Those sketches are **architecture diagrams** — a map of an app's pieces and how they connect. You can now read them, and even sketch a rough one yourself.
+
+## Boxes and arrows
+
+An <KeyTerm def="A diagram showing an app's major components (boxes) and how requests and data flow between them (arrows).">architecture diagram</KeyTerm> is just the pieces you know, drawn as boxes, with arrows showing how requests and data flow. A typical one reads left to right:
+
+- A **client** box (browser / mobile app)
+- → an **API server** box (the backend logic)
+- → a **database** box (storage)
+- with an **auth** box, a **cache**, and **third-party services** hanging off the side
+
+If you can label those boxes and trace an arrow from click to database and back, you can read most diagrams a team will put in front of you.
+
+## Monolith vs microservices
+
+One design choice you'll hear debated: is the backend one big program, or many small ones?
+
+<Analogy
+  real="One big kitchen that cooks every dish — vs a food hall of separate specialist stalls, each doing one cuisine really well."
+  tech="A monolith is one big backend that does everything. Microservices split it into many small services that each own one job."
+>
+  Neither wins automatically. One kitchen is simpler to run; many stalls scale independently but need more coordination.
+</Analogy>
+
+- A <KeyTerm def="A backend built as one single program handling everything.">monolith</KeyTerm> is simpler to build and reason about — a great default, especially early.
+- <KeyTerm def="A backend split into many small, independent services that each handle one job.">Microservices</KeyTerm> let big teams scale and deploy parts independently, at the cost of more moving pieces.
+
+The honest truth most senior engineers will tell you: **start with a monolith, split only when the pain is real.** If someone proposes ten microservices for a brand-new app, that's a reasonable thing to gently question.
+
+<Callout variant="tip" title="Making a tradeoff out loud">
+  Every architecture choice trades something for something else: simple vs scalable, fast to build vs cheap to run. You don't need the 'right' answer — being able to *name the tradeoff* is what makes you a useful voice in the room.
+</Callout>
+
+<Quiz
+  id="blueprint/system-design#q1"
+  question="A brand-new, small app is being planned and someone suggests splitting it into eight microservices. What's a reasonable reaction?"
+  options={[
+    { text: "Gently question it — a monolith is usually the simpler, smarter start; split later if real pain appears", correct: true },
+    { text: "Agree immediately; more services is always better" },
+    { text: "Insist the app should have no backend at all" },
+  ]}
+  explanation="Microservices add coordination overhead. For a small new app, a monolith is typically the wiser default — you split out services once there's a concrete reason to."
+/>
+
+<Quiz
+  id="blueprint/system-design#q2"
+  question="What is an architecture diagram, in plain terms?"
+  options={[
+    { text: "A map of an app's main components (boxes) and how requests and data flow between them (arrows)", correct: true },
+    { text: "A colour palette for the user interface" },
+    { text: "The company's org chart" },
+  ]}
+  explanation="It's boxes (client, API, database, auth, cache, services) and arrows (the flow between them) — a map of the system you can now both read and sketch."
+/>
+
+## Recap
+
+- An <KeyTerm def="A map of an app's components and how they connect.">architecture diagram</KeyTerm> is boxes (the pieces) and arrows (the flow) — and you can now read one.
+- <KeyTerm def="One backend that does everything.">Monolith</KeyTerm> vs <KeyTerm def="Many small independent services.">microservices</KeyTerm> is a classic tradeoff: simplicity vs independent scale. Start simple.
+- Naming the tradeoff matters more than knowing the 'right' answer.
+
+Now, how to take all this into an actual conversation with a developer.

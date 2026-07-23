@@ -1,0 +1,64 @@
+Literacy pays off in conversations. This lesson is the practical one: how to use your new vocabulary to scope work, ask good questions, and spot red flags when working with developers.
+
+## Scope a feature like an engineer
+
+When you describe something you want built, framing it in the layers you now know makes it instantly clearer. Instead of &ldquo;I want users to save favourites,&rdquo; try:
+
+- **Data:** &ldquo;We'll need to store which coaches a user has favourited — a link between users and coaches.&rdquo; (You just described a table with a foreign key.)
+- **Actions:** &ldquo;They can add and remove favourites, and see their list.&rdquo; (Create, Delete, Read — CRUD, via API endpoints.)
+- **Rules:** &ldquo;Only logged-in users can favourite, and only see their own list.&rdquo; (Authentication and authorization.)
+
+That's a scoping conversation a developer can act on immediately — and you spoke it in their language.
+
+## Questions worth asking
+
+A few questions that consistently surface important things:
+
+- &ldquo;Where does this data live, and what's linked to what?&rdquo;
+- &ldquo;What happens if this step fails — is it handled?&rdquo;
+- &ldquo;Is this enforced on the server, or just the frontend?&rdquo;
+- &ldquo;What's the tradeoff we're making here?&rdquo;
+
+## Red flags to notice
+
+You now know enough to catch some genuinely serious issues in passing:
+
+<Callout variant="warning" title="If you hear any of these, ask a follow-up">
+  &ldquo;We store passwords so we can email them to users.&rdquo; (Passwords should be <strong>hashed</strong>, never retrievable.) · &ldquo;The API key is in the frontend so it's easier.&rdquo; (Secrets belong <strong>server-side</strong>.) · &ldquo;We check that on the frontend, so the backend doesn't need to.&rdquo; (Rules must be enforced on the <strong>server</strong>.)
+</Callout>
+
+None of these make you the expert in the room — but noticing them makes you a valuable one.
+
+## Your cheat sheet
+
+Every term you've met lives in the <a href="/glossary">glossary</a> — a quick reference for when a word slips your mind mid-conversation. Bookmark it.
+
+<Quiz
+  id="blueprint/talking-the-talk#q1"
+  question="A developer says 'we'll just check that the user is an admin in the frontend.' What's the right instinct?"
+  options={[
+    { text: "Ask whether it's also enforced on the server — frontend checks can be bypassed", correct: true },
+    { text: "Great, that fully secures it" },
+    { text: "Suggest making the admin button bigger" },
+  ]}
+  explanation="Frontend checks are convenience, not security. The real authorization must live on the server. Asking that follow-up is exactly the value your literacy adds."
+/>
+
+<Quiz
+  id="blueprint/talking-the-talk#q2"
+  question="You want a 'save for later' feature. Which framing helps a developer most?"
+  options={[
+    { text: "Describe the data (what's stored and linked), the actions (add/remove/view), and the rules (who can do it)", correct: true },
+    { text: "Just say 'make it like Amazon'" },
+    { text: "Send only a screenshot with no explanation" },
+  ]}
+  explanation="Framing a feature in data + actions + rules maps straight onto tables, endpoints, and auth — a spec a developer can build from right away."
+/>
+
+## Recap
+
+- Scope features in **data, actions, and rules** — it maps straight onto tables, endpoints, and auth.
+- Keep a few sharp **questions** ready (where's the data? what if it fails? server or frontend? what's the tradeoff?).
+- Recognise the big **red flags** — plaintext passwords, frontend-only rules, exposed secrets.
+
+One last lesson: where this whole ecosystem goes next, and a look under this very app's hood.
